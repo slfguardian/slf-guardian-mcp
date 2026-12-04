@@ -24,6 +24,29 @@ Do not submit credentials or secrets.
 Find and install it from the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.slfguardian%2Fslf-guardian-mcp&limit=10)
 or [PyPI](https://pypi.org/project/slf-guardian-mcp/). Setup guides are below.
 
+## Hosted endpoint (x402, pay per call)
+
+No install and no account: the same six tools are served over streamable HTTP and
+are paid per call with x402 in USDC on Base. An MCP client that can sign an
+x402 payment can call them directly; every other client just gets a 402 with the
+requirements.
+
+- Endpoint: `https://slf-mcp-x402.slfguardiann.workers.dev/mcp`
+- Price: 0.01 USDC per successful call, network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
+- Free: the first 20 calls per IP are free, once (no signup, no daily reset); call 21 onwards returns 402
+- Discovery: `/.well-known/x402`, `/skill.md`, `/openapi.json`, `/llms.txt`
+- Registry: `com.slfguardian/slf-guardian-x402`
+
+```bash
+# Claude Code
+claude mcp add --transport http slf-guardian https://slf-mcp-x402.slfguardiann.workers.dev/mcp
+```
+
+```json
+{ "mcpServers": { "slf-guardian": { "type": "http", "url": "https://slf-mcp-x402.slfguardiann.workers.dev/mcp" } } }
+```
+
+
 Local stdio server with no third-party runtime dependencies. Copy-paste setup
 guides are provided for Claude Code, Cursor, Codex, and VS Code Copilot; it can
 also run in other clients that support local stdio MCP servers.
