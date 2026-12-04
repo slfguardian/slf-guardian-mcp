@@ -70,6 +70,15 @@ or on [PyPI](https://pypi.org/project/slf-guardian-mcp/). If your MCP client has
 a Registry install button, search for **io.github.slfguardian/slf-guardian-mcp**
 and use it. Otherwise, copy the setup for your client below.
 
+If the client can run Node 18 or newer and you would rather not install Python,
+there is a dependency-free npm bridge, published as
+[`@slfguardian/slf-guardian-mcp`](https://www.npmjs.com/package/@slfguardian/slf-guardian-mcp).
+It speaks MCP over stdio and forwards each call to the hosted endpoint:
+
+```bash
+npx -y @slfguardian/slf-guardian-mcp
+```
+
 The examples pin the currently published version, `1.2.3`, so every client
 installs the same reviewed release. They use `uvx`, which creates an isolated
 environment and launches the PyPI entry point. If `uvx` is not installed, set

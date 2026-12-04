@@ -1,4 +1,4 @@
-# slf-guardian-mcp
+# @slfguardian/slf-guardian-mcp
 
 Pre-action security checks for AI agents, over MCP.
 
@@ -28,7 +28,7 @@ Any MCP client that can launch a command:
   "mcpServers": {
     "slf-guardian": {
       "command": "npx",
-      "args": ["-y", "slf-guardian-mcp"]
+      "args": ["-y", "@slfguardian/slf-guardian-mcp"]
     }
   }
 }
@@ -37,7 +37,7 @@ Any MCP client that can launch a command:
 Claude Code:
 
 ```bash
-claude mcp add slf-guardian -- npx -y slf-guardian-mcp
+claude mcp add slf-guardian -- npx -y @slfguardian/slf-guardian-mcp
 ```
 
 Cursor, Windsurf, Zed, Continue: use the same `command` / `args` pair in
@@ -46,7 +46,7 @@ Cursor, Windsurf, Zed, Continue: use the same `command` / `args` pair in
 ```json
 {
   "servers": {
-    "slf-guardian": { "type": "stdio", "command": "npx", "args": ["-y", "slf-guardian-mcp"] }
+    "slf-guardian": { "type": "stdio", "command": "npx", "args": ["-y", "@slfguardian/slf-guardian-mcp"] }
   }
 }
 ```
@@ -76,7 +76,7 @@ With a key:
   "mcpServers": {
     "slf-guardian": {
       "command": "npx",
-      "args": ["-y", "slf-guardian-mcp"],
+      "args": ["-y", "@slfguardian/slf-guardian-mcp"],
       "env": { "SLF_API_KEY": "slf_live_..." }
     }
   }
