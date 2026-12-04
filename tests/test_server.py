@@ -26,9 +26,9 @@ def test_version_and_tool_inventory():
 def test_runtime_package_and_registry_versions_match():
     root = Path(__file__).resolve().parents[1]
     manifest = json.loads((root / "server.json").read_text())
+    pypi = next(item for item in manifest["packages"] if item["registryType"] == "pypi")
     assert installed_version("slf-guardian-mcp") == VERSION
-    assert manifest["version"] == VERSION
-    assert manifest["packages"][0]["version"] == VERSION
+    assert pypi["version"] == VERSION
     assert manifest["name"] == "io.github.slfguardian/slf-guardian-mcp"
 
 

@@ -123,6 +123,12 @@ def test_registry_manifest_matches_package_version_and_description_limit():
         re.MULTILINE,
     )
     assert package_version and runtime_version
-    assert manifest["version"] == package_version.group(1) == runtime_version.group(1)
-    assert all(item["version"] == manifest["version"] for item in manifest["packages"])
+    # The PyPI and npm channels can be published independently, so every package
+    # entry is checked against its own canonical source instead of a shared version.
+    assert package_version.group(1) == runtime_version.group(1)
+    npm_version = json.loads((ROOT / "npm/package.json").read_text(encoding="utf-8"))["version"]
+    entries = {item["registryType"]: item for item in manifest["packages"]}
+    assert entries["pypi"]["version"] == package_version.group(1)
+    assert entries["npm"]["version"] == npm_version
+    assert manifest["version"] == npm_version
     assert len(manifest["description"]) <= 100
