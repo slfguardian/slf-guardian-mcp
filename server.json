@@ -8,7 +8,7 @@
     "source": "github"
   },
   "websiteUrl": "https://slfguardian.com/api",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "packages": [
     {
       "registryType": "pypi",
@@ -65,6 +65,12 @@
           "format": "string"
         }
       ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.slfguardian.com/mcp"
     }
   ]
 }
