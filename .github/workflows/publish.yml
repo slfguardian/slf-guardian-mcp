@@ -57,6 +57,49 @@ jobs:
         with:
           packages-dir: dist/
 
+  publish-npm:
+    if: startsWith(github.event.release.tag_name, 'v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Upgrade npm for Trusted Publishing
+        run: npm install --global npm@11
+      - name: Publish @slfguardian/slf-guardian-mcp with npm Trusted Publishing
+        working-directory: npm
+        run: npm publish --provenance --access public
+
+  publish-npm-unscoped:
+    if: startsWith(github.event.release.tag_name, 'v')
+    needs: publish-npm
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Upgrade npm for Trusted Publishing
+        run: npm install --global npm@11
+      - name: Publish slf-guardian-mcp with npm Trusted Publishing
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/npm-unscoped"
+          cp -R npm "$RUNNER_TEMP/npm-unscoped"
+          cd "$RUNNER_TEMP/npm-unscoped"
+          npm pkg set name=slf-guardian-mcp
+          npm pkg delete repository.directory
+          npm publish --provenance --access public
+
   publish-mcp-registry:
     if: startsWith(github.event.release.tag_name, 'v')
     needs: publish-pypi
