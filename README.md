@@ -92,7 +92,10 @@ the limit is 20 calls per minute. After the free credits, the API lists
 $0.01 per call. Paid API credits currently require a prepaid top-up arranged
 with `team@slfguardian.com`; this is not automatic card billing. Direct HTTP x402 payments are available for API callers. The published 1.2.3
 stdio MCP client also has an optional, disabled-by-default buyer bridge for
-paying the hosted API; it is not a seller-side remote x402 MCP service.
+paying the hosted API. Separately, a hosted MCP endpoint charges per call over
+x402 with no API key — see [Remote MCP over x402](#remote-mcp-over-x402-no-local-install).
+The published package itself is a local stdio client, not the seller-side remote
+service.
 
 For a terminal-launched client on macOS or Linux, enter the key without echoing
 it or placing it in shell history, then start the client from that same
@@ -199,6 +202,37 @@ on the PATH inherited by the client. If the server starts but a tool returns
 `missing_key` or `invalid_key`, check that `SLF_API_KEY` is available to that
 client and restart it. Use the client's MCP/server log view for startup errors.
 
+## Remote MCP over x402 (no local install)
+
+The six tools are also served as a hosted streamable-HTTP MCP server, so a client
+that supports remote servers needs no Python, no `uvx` and no API key:
+
+- Endpoint: `https://mcp.slfguardian.com/mcp` (transport `streamable-http`).
+  `initialize`, `tools/list` and `ping` are free and unauthenticated.
+- Price: **0.01 USDC per `tools/call`**, quoted as an x402 `402` on Base mainnet
+  (`eip155:8453`, 10,000 atomic units of the canonical USDC
+  `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), settled through
+  `https://facilitator.payai.network`.
+- Free trial: the first **20 calls per IP address per day** run without payment;
+  successful free calls return `X-SLF-Free-Trial: true`.
+- Discovery: `https://mcp.slfguardian.com/.well-known/mcp/server-card.json`,
+  `/.well-known/x402` and `/pricing`.
+
+An x402-capable client pays the quote by sending a `PAYMENT-SIGNATURE` header and
+receives a `PAYMENT-RESPONSE` on success. A failed or invalid tool call is not
+charged, and replaying the same signature returns the stored result instead of
+charging twice.
+
+The same six tools and verdicts are also returned over stdio; only the transport
+and the payment method differ. The local package above stays free of payment
+features unless you enable them.
+
+**Verification status:** the `402 → verify → tool → settle → 200` path has been
+run end to end only on Base Sepolia so far. The mainnet endpoint is live and uses
+the same code path with different network constants, but no mainnet payment has
+settled yet, so per-call mainnet billing is implemented and not yet proven in
+production.
+
 ## Optional x402 buyer payments
 
 The published 1.2.3 package includes this optional buyer bridge. The normal
@@ -231,9 +265,9 @@ requires POSIX permissions and locking.
 
 An x402 402 challenge may cause one payment-authenticated HTTP retry to fulfill
 that quote. The bridge does not retry a failed MCP tool call and blocks a second
-payment signature in one call. This is a customer-side buyer feature, **not** a
-seller-side remote x402 MCP server; it does not itself prove a settled payment,
-CDP Bazaar indexing, or revenue. Read the [HTTP API and payment details](https://slfguardian.com/api)
+payment signature in one call. This is a customer-side buyer feature, **not** the
+hosted seller-side server described above; it does not itself prove a settled
+payment, CDP Bazaar indexing, or revenue. Read the [HTTP API and payment details](https://slfguardian.com/api)
 before enabling paid calls.
 
 ## What it catches
