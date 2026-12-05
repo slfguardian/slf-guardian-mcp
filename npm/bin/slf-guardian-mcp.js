@@ -10,7 +10,7 @@
  * VS Code, Zed, Continue...).
  *
  * Environment:
- *   SLF_API_KEY   optional. Free key with 20 calls: https://slfguardian.com/v1/keys
+ *   SLF_API_KEY   optional. Free key with 50 calls: https://slfguardian.com/v1/keys
  *   SLF_ENDPOINT  optional. Defaults to https://mcp.slfguardian.com/mcp
  *   SLF_TIMEOUT   optional. Request timeout in ms (default 120000)
  *   SLF_DEBUG     optional. Set to 1 to log request/response timing on stderr
