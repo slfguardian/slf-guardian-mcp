@@ -1,3 +1,11 @@
+## 1.2.4
+
+- Corrected the free tier to 50 calls per key (was 1,000) and the hosted x402
+  price to the real tiered 0.01-0.10 USDC per tool.
+- Corrected examples, skills and plugin manifests to the same numbers, and
+  removed the stale "Base Sepolia only" verification note.
+- Registry manifest version now matches the published npm package.
+
 # Changelog
 
 ## 1.2.3

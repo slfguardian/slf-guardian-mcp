@@ -12,7 +12,7 @@ from slf_guardian_mcp.server import TOOLS, VERSION
 
 
 def test_version_and_tool_inventory():
-    assert VERSION == "1.2.3"
+    assert VERSION == "1.2.4"
     assert [tool["name"] for tool in TOOLS] == [
         "audit_code",
         "check_package",

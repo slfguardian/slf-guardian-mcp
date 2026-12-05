@@ -487,7 +487,7 @@ def _get_payment_runtime(api_base: str, endpoint: str) -> Tuple[Any, str, Any]:
             session = requests.Session()
             session.trust_env = False
             session.verify = True
-            session.headers.update({"User-Agent": "slf-guardian-mcp/1.2.3"})
+            session.headers.update({"User-Agent": "slf-guardian-mcp/1.2.4"})
             session.mount("https://", x402HTTPAdapter(http_client))
             _payment_runtime[key] = (session, signer.address, attempt_state)
             return _payment_runtime[key]

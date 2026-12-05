@@ -33,7 +33,7 @@ MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 MAX_AUDIT_BYTES = 400 * 1024
 MAX_AUDIT_FILES = 40
 MAX_BATCH_ITEMS = 20
-VERSION = "1.2.3"
+VERSION = "1.2.4"
 PROTOCOL_VERSION = "2024-11-05"
 TOOL_ANNOTATIONS = {
     # Calls consume a metered credit even though they do not alter the target.

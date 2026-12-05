@@ -24,7 +24,7 @@
 import process from "node:process";
 import readline from "node:readline";
 
-const VERSION = "1.3.3";
+const VERSION = "1.3.4";
 const ENDPOINT = (process.env.SLF_ENDPOINT || "https://mcp.slfguardian.com/mcp").trim();
 const API_KEY = (process.env.SLF_API_KEY || "").trim();
 const TIMEOUT = Number(process.env.SLF_TIMEOUT || 120000);
