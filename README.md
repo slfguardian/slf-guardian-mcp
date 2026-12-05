@@ -248,8 +248,8 @@ that supports remote servers needs no Python, no `uvx` and no API key:
   `initialize`, `tools/list` and `ping` are free and unauthenticated.
 - Price: **0.01 to 0.10 USDC per `tools/call` depending on the tool**, quoted as an x402 `402` on Base mainnet
   (`eip155:8453`, 10,000 atomic units of the canonical USDC
-  `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), settled through
-  `https://facilitator.payai.network`.
+  `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), settled through the CDP
+  facilitator (`https://api.cdp.coinbase.com/platform/v2/x402`).
 - Free trial: **50 calls per IP address per day** run without payment and reset
   daily at UTC midnight; successful free calls return `X-SLF-Free-Trial: true`
   and `X-SLF-Free-Trial-Remaining`.
