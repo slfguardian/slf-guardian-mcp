@@ -68,7 +68,7 @@ def test_agensi_skill_frontmatter_and_six_tool_workflows_are_complete():
         assert f"`{tool}`" in content
     assert "limited signal from this check" in content
     assert "owner has explicitly authorized" in content
-    assert "20 free calls" in content
+    assert "50 free calls" in content
 
 
 def test_skill_reference_exists_and_does_not_claim_enforcement_or_payment():

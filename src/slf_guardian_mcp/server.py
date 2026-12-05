@@ -43,7 +43,7 @@ TOOL_ANNOTATIONS = {
     "openWorldHint": True,
 }
 SERVICE_LIMITS_NOTE = (
-    " Each valid API call uses one credit; every key starts with 20 free "
+    " Each valid API call uses one credit; every key starts with 50 free "
     "calls; the limit is 20 calls per minute per key. On HTTP 400, fix the "
     "input; on 401, fix the API key; on 402, stop and resolve credits/payment; "
     "on 429, wait for Retry-After and do not retry in a loop. A pass is not "
@@ -950,7 +950,7 @@ def main() -> None:
                     "delivering code. If verdict is block, do not proceed. If review, "
                     "show the findings to the user and ask for a decision. If warn, follow "
                     "the agent's normal approval policy. A pass is not proof of safety. "
-                    "Each valid API call uses one credit; API keys include 20 free calls "
+                    "Each valid API call uses one credit; API keys include 50 free calls "
                     "and are limited to 20 calls per minute. On 401, fix the key; on 402, "
                     "stop and resolve credits/payment; on 429, wait for Retry-After and do "
                     "not retry in a loop. This stdio server does not sign or submit payments."

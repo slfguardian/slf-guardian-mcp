@@ -54,10 +54,9 @@ Cursor, Windsurf, Zed, Continue: use the same `command` / `args` pair in
 ## Free trial, then pay per call
 
 - **50 calls per IP per day** with no signup, reset daily at UTC midnight. Responses carry `X-SLF-Free-Trial: true` and `X-SLF-Free-Trial-Remaining`.
-- After that the endpoint answers `402` with x402 payment terms: **0.01 USDC per
-  tool call** on Base (`eip155:8453`). This package surfaces those terms as a
+- After that the endpoint answers `402` with x402 payment terms: **0.01 to 0.10 USDC per tool call depending on the tool** on Base (`eip155:8453`). This package surfaces those terms as a
   JSON-RPC error (`-32002 payment_required`) so the calling agent can decide.
-- A free API key with **20 calls** is available at
+- A free API key with **50 calls** is available at
   <https://slfguardian.com/v1/keys>.
 
 ## Configuration

@@ -47,7 +47,7 @@
       "environmentVariables": [
         {
           "name": "SLF_API_KEY",
-          "description": "Optional SLF Guardian API key (slf_live_...). Without a key the free tier is 50 calls per IP per day, then 0.01 USDC per call over x402.",
+          "description": "Optional SLF Guardian API key (slf_live_...). Without a key the free tier is 50 calls per IP per day, then x402, 0.01 to 0.10 USDC per call depending on the tool.",
           "isRequired": false,
           "isSecret": true,
           "format": "string"

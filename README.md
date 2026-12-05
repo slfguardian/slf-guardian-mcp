@@ -37,7 +37,7 @@ x402 payment can call them directly; every other client just gets a 402 with the
 requirements.
 
 - Endpoint: `https://mcp.slfguardian.com/mcp`
-- Price: 0.01 USDC per successful call on the `/v1/*` HTTP endpoints; hosted MCP tools are tiered 0.01–0.10 USDC per successful call. Network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
+- Price: 0.01 USDC per successful call with an API key (1 credit per call). x402 calls on the `/v1/*` endpoints and hosted MCP tools are tiered 0.01–0.10 USDC per successful call. Network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
 - Free: `POST /v1/keys` with an empty body issues a keyless key bound to your IP with 50 calls (at most 3 keys per IP per day); once the credits run out, a call returns 402
 - Discovery: `/.well-known/x402`, `/skill.md`, `/openapi.json`, `/llms.txt`
 - Registry: `com.slfguardian/slf-guardian-x402`
@@ -124,7 +124,7 @@ curl -fsS -X POST https://slfguardian.com/v1/keys \
   -d '{"email":"you@example.com"}'
 ```
 
-Each key starts with 20 free calls. Each valid tool call uses one credit;
+Each key starts with 50 free calls. Each valid tool call uses one credit;
 the limit is 20 calls per minute. After the free credits, the API lists
 $0.01 per call. Paid API credits currently require a prepaid top-up arranged
 with `team@slfguardian.com`; this is not automatic card billing. Direct HTTP x402 payments are available for API callers. The published 1.2.3
@@ -246,7 +246,7 @@ that supports remote servers needs no Python, no `uvx` and no API key:
 
 - Endpoint: `https://mcp.slfguardian.com/mcp` (transport `streamable-http`).
   `initialize`, `tools/list` and `ping` are free and unauthenticated.
-- Price: **0.01 USDC per `tools/call`**, quoted as an x402 `402` on Base mainnet
+- Price: **0.01 to 0.10 USDC per `tools/call` depending on the tool**, quoted as an x402 `402` on Base mainnet
   (`eip155:8453`, 10,000 atomic units of the canonical USDC
   `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), settled through
   `https://facilitator.payai.network`.
@@ -265,11 +265,10 @@ The same six tools and verdicts are also returned over stdio; only the transport
 and the payment method differ. The local package above stays free of payment
 features unless you enable them.
 
-**Verification status:** the `402 → verify → tool → settle → 200` path has been
-run end to end only on Base Sepolia so far. The mainnet endpoint is live and uses
-the same code path with different network constants, but no mainnet payment has
-settled yet, so per-call mainnet billing is implemented and not yet proven in
-production.
+**Verification status:** the `402 → verify → tool → settle → 200` path has settled
+on Base mainnet with real USDC (for example tx
+`0xd5dc45eff500aa311fcb84e3a79d720f4efd98bc55f0b03a5aac56cc4663c36f`, 2026-12-05).
+Base Sepolia was used during earlier development only.
 
 ## Optional x402 buyer payments
 
