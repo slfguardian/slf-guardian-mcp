@@ -33,7 +33,7 @@ requirements.
 
 - Endpoint: `https://slf-mcp-x402.slfguardiann.workers.dev/mcp`
 - Price: 0.01 USDC per successful call, network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
-- Free: the first 20 calls per IP are free, once (no signup, no daily reset); call 21 onwards returns 402
+- Free: the first 50 calls per IP per day are free (no signup, resets at UTC midnight); after that a call returns 402
 - Discovery: `/.well-known/x402`, `/skill.md`, `/openapi.json`, `/llms.txt`
 - Registry: `com.slfguardian/slf-guardian-x402`
 
@@ -119,7 +119,7 @@ curl -fsS -X POST https://slfguardian.com/v1/keys \
   -d '{"email":"you@example.com"}'
 ```
 
-Each key starts with 1,000 free calls. Each valid tool call uses one credit;
+Each key starts with 20 free calls. Each valid tool call uses one credit;
 the limit is 20 calls per minute. After the free credits, the API lists
 $0.01 per call. Paid API credits currently require a prepaid top-up arranged
 with `team@slfguardian.com`; this is not automatic card billing. Direct HTTP x402 payments are available for API callers. The published 1.2.3
@@ -245,8 +245,9 @@ that supports remote servers needs no Python, no `uvx` and no API key:
   (`eip155:8453`, 10,000 atomic units of the canonical USDC
   `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), settled through
   `https://facilitator.payai.network`.
-- Free trial: the first **20 calls per IP address per day** run without payment;
-  successful free calls return `X-SLF-Free-Trial: true`.
+- Free trial: **50 calls per IP address per day** run without payment and reset
+  daily at UTC midnight; successful free calls return `X-SLF-Free-Trial: true`
+  and `X-SLF-Free-Trial-Remaining`.
 - Discovery: `https://mcp.slfguardian.com/.well-known/mcp/server-card.json`,
   `/.well-known/x402` and `/pricing`.
 

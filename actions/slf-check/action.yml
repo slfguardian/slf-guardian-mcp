@@ -1,0 +1,63 @@
+name: SLF Guardian dependency check
+description: Vet the dependencies a pull request adds or bumps before merge (npm and PyPI), using the hosted SLF Guardian MCP endpoint.
+author: SLF Guardian
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  files:
+    description: Space-separated manifest/lock files to read dependency names from.
+    required: false
+    default: package.json requirements.txt pyproject.toml
+  endpoint:
+    description: SLF Guardian MCP endpoint.
+    required: false
+    default: https://mcp.slfguardian.com/mcp
+  fail-on:
+    description: fail when a package is flagged unsafe, or never.
+    required: false
+    default: unsafe
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        SLF_ENDPOINT: ${{ inputs.endpoint }}
+        SLF_FILES: ${{ inputs.files }}
+        SLF_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        set -uo pipefail
+        names=$(for f in $SLF_FILES; do
+          [ -f "$f" ] || continue
+          case "$f" in
+            package.json) sed -n 's/^[[:space:]]*"\([^"]*\)"[[:space:]]*:[[:space:]]*"[~^0-9].*/\1/p' "$f" ;;
+            requirements.txt) sed -n 's/^\([A-Za-z0-9._-]*\).*/\1/p' "$f" ;;
+            *) grep -oE '^[[:space:]]*"[A-Za-z0-9._-]+[[:space:]]*=' "$f" | tr -d ' "=' || true ;;
+          esac
+        done | sort -u | head -20 | paste -sd, -)
+        if [ -z "$names" ]; then
+          echo "SLF Guardian: no dependencies found in $SLF_FILES"
+          exit 0
+        fi
+        eco=npm
+        case "$SLF_FILES" in *requirements*|*pyproject*) eco=pypi ;; esac
+        echo "SLF Guardian: checking $names ($eco)"
+        body=$(printf '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"check_package","arguments":{"ecosystem":"%s","packages":[%s]}}}' \
+          "$eco" "$(printf '%s' "$names" | tr ',' '\n' | sed 's/.*/"&"/' | paste -sd, -)")
+        resp=$(curl -sS -m 30 -X POST "$SLF_ENDPOINT" \
+          -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+          -H 'MCP-Protocol-Version: 2025-06-18' \
+          ${SLF_API_KEY:+-H "authorization: Bearer $SLF_API_KEY"} \
+          -d "$body" || true)
+        echo "$resp" | head -c 4000
+        echo
+        case "$resp" in
+          *'"result"'*) ;;
+          *) echo "SLF Guardian: no verdict (quota or network); not failing the build"; exit 0 ;;
+        esac
+        if [ "$SLF_FAIL_ON" = "unsafe" ] && echo "$resp" | grep -qE 'safe_to_install.:false|"verdict": *"unsafe"'; then
+          echo "::error::SLF Guardian flagged a package in this change as unsafe to install"
+          exit 1
+        fi

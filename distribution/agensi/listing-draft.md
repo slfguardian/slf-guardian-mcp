@@ -12,7 +12,7 @@ Teach coding agents to check packages, commands, generated code, untrusted text,
 
 This skill guides a coding agent to use an already-configured SLF Guardian MCP at the right point in a development workflow. It covers dependency/package checks, risky command review, static code checks, prompt-injection checks, domain checks, and owner-authorized passive site checks. It explains how to handle `block`, `review`, `warn`, `pass`, API errors, rate limits, metered use, and private inputs.
 
-Requirements: install and configure the SLF Guardian MCP separately and provide an API key locally. The skill does not contain a key, install the MCP by itself, enforce a verdict, execute submitted code, or guarantee safety. Each valid call uses one credit; the API key starts with 1,000 free calls, with published usage priced at $0.01/call after credits. Use passive site checks only with explicit owner authorization.
+Requirements: install and configure the SLF Guardian MCP separately and provide an API key locally. The skill does not contain a key, install the MCP by itself, enforce a verdict, execute submitted code, or guarantee safety. Each valid call uses one credit; the API key starts with 20 free calls, with published usage priced at $0.01/call after credits. Use passive site checks only with explicit owner authorization.
 
 ## Tags to consider
 

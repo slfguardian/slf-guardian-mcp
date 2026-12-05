@@ -39,7 +39,7 @@ the agent can stop instead of guessing.
 Access is the interesting part: no signup and no API key. The endpoint speaks
 x402 — an unpaid call returns 402 with the payment terms, the agent signs an
 EIP-3009 authorization for 0.01 USDC on Base, retries the same request and gets
-the result plus the settlement tx hash. There is a free trial of 20 calls per IP
+the result plus the settlement tx hash. There is a free trial of 50 calls per IP per day
 per day so a review or a demo costs nothing. Failed calls are never charged, and
 the same payment signature is never charged twice.
 
@@ -71,7 +71,7 @@ instead of a vague warning.
 
 The part I would most like feedback on is the access model. Instead of an API
 key and a billing account, the endpoint is x402: an unpaid call returns 402 with
-the terms, the agent pays 0.01 USDC on Base and retries. First 20 calls per IP
+the terms, the agent pays 0.01 USDC on Base and retries. First 50 calls per IP per day
 per day are free, no signup. That means an agent can discover the server, try it
 and pay for it without a human creating an account.
 
@@ -102,7 +102,7 @@ vetting, prompt-injection detection, command risk, domain trust, passive site
 scan. Verdict + findings, nothing executed, nothing stored.
 
 3/ Access is x402: no signup, no key. Unpaid call → 402 with terms → agent pays
-0.01 USDC on Base → result + tx hash. First 20 calls/IP/day are free.
+0.01 USDC on Base → result + tx hash. First 50 calls/IP/day are free.
 
 4/ One line in any client:
 `claude mcp add slf-guardian -- npx -y slf-guardian-mcp`

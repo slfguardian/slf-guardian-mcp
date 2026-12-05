@@ -28,7 +28,7 @@ Read the service's response and follow the result rules below. Do not call tools
 
 ## Cost, privacy, and limits
 
-Each valid MCP call consumes one API credit. A key starts with 1,000 free calls; the published API lists $0.01 per call after those credits and limits each key to 20 calls per minute. Batch only related, intended inputs. Do not repeatedly call the service to seek a more favorable verdict.
+Each valid MCP call consumes one API credit. A key starts with 20 free calls; the published API lists $0.01 per call after those credits and limits each key to 20 calls per minute. Batch only related, intended inputs. Do not repeatedly call the service to seek a more favorable verdict.
 
 Send only the minimum information needed. Remove secrets and private data before checking code or content. Do not paste an API key, CDP credential, wallet secret, or payment authorization into an MCP tool argument or chat.
 

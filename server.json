@@ -8,12 +8,12 @@
     "source": "github"
   },
   "websiteUrl": "https://mcp.slfguardian.com/pricing",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@slfguardian/slf-guardian-mcp",
-      "version": "1.3.2",
+      "version": "1.3.3",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
@@ -21,7 +21,7 @@
       "environmentVariables": [
         {
           "name": "SLF_API_KEY",
-          "description": "Optional SLF Guardian API key (slf_live_...). Without a key the bridge uses the free 20 calls per IP per day, then x402 pay-per-call.",
+          "description": "Optional SLF Guardian API key (slf_live_...). Without a key the bridge uses the free 50 calls per IP per day, then x402 pay-per-call.",
           "isRequired": false,
           "isSecret": true,
           "format": "string"
@@ -47,44 +47,7 @@
       "environmentVariables": [
         {
           "name": "SLF_API_KEY",
-          "description": "Recommended normal mode: SLF Guardian API key (slf_live_...). 1,000 free calls; create via POST https://slfguardian.com/v1/keys. Optional only when x402 auto-pay is explicitly enabled.",
-          "isRequired": false,
-          "isSecret": true,
-          "format": "string"
-        },
-        {
-          "name": "SLF_X402_AUTO_PAY",
-          "description": "Optional buyer-side payment mode. Must be exactly true; used only when SLF_API_KEY is absent.",
-          "default": "false",
-          "isRequired": false,
-          "isSecret": false,
-          "format": "boolean"
-        },
-        {
-          "name": "SLF_X402_MAX_DAILY_USDC",
-          "description": "Optional local daily spend reservation cap in USDC; default 0.10. Keep the state directory private and persistent.",
-          "default": "0.10",
-          "isRequired": false,
-          "isSecret": false,
-          "format": "number"
-        },
-        {
-          "name": "CDP_API_KEY_ID",
-          "description": "Customer's CDP API key id; required only for explicitly enabled x402 buyer mode. Store in a local secret manager.",
-          "isRequired": false,
-          "isSecret": true,
-          "format": "string"
-        },
-        {
-          "name": "CDP_API_KEY_SECRET",
-          "description": "Customer's CDP API key secret; required only for explicitly enabled x402 buyer mode. Store in a local secret manager.",
-          "isRequired": false,
-          "isSecret": true,
-          "format": "string"
-        },
-        {
-          "name": "CDP_WALLET_SECRET",
-          "description": "Customer's CDP wallet secret; required only for explicitly enabled x402 buyer mode. Store in a local secret manager.",
+          "description": "Optional SLF Guardian API key (slf_live_...). Without a key the free tier is 50 calls per IP per day, then 0.01 USDC per call over x402.",
           "isRequired": false,
           "isSecret": true,
           "format": "string"

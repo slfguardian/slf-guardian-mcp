@@ -10,20 +10,21 @@
  * VS Code, Zed, Continue...).
  *
  * Environment:
- *   SLF_API_KEY   optional. Free key with 1,000 calls: https://slfguardian.com/v1/keys
+ *   SLF_API_KEY   optional. Free key with 20 calls: https://slfguardian.com/v1/keys
  *   SLF_ENDPOINT  optional. Defaults to https://mcp.slfguardian.com/mcp
  *   SLF_TIMEOUT   optional. Request timeout in ms (default 120000)
  *   SLF_DEBUG     optional. Set to 1 to log request/response timing on stderr
  *
- * Without a key the endpoint still answers a free trial of 20 calls per IP per
- * day. After that it returns 402 and the tool result carries the payment terms
+ * Without a key the endpoint answers a free trial of 50 calls per IP per day
+ * (resets daily at UTC midnight). After that it returns 402 and the response
+ * carries the payment terms
  * (0.01 USDC on Base, x402) so the calling agent can decide what to do.
  */
 
 import process from "node:process";
 import readline from "node:readline";
 
-const VERSION = "1.3.0";
+const VERSION = "1.3.3";
 const ENDPOINT = (process.env.SLF_ENDPOINT || "https://mcp.slfguardian.com/mcp").trim();
 const API_KEY = (process.env.SLF_API_KEY || "").trim();
 const TIMEOUT = Number(process.env.SLF_TIMEOUT || 120000);
