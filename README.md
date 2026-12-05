@@ -36,7 +36,7 @@ are paid per call with x402 in USDC on Base. An MCP client that can sign an
 x402 payment can call them directly; every other client just gets a 402 with the
 requirements.
 
-- Endpoint: `https://mcp.slfguardian.com/mcp` (also reachable at `https://slf-mcp-x402.slfguardiann.workers.dev/mcp`)
+- Endpoint: `https://mcp.slfguardian.com/mcp`
 - Price: 0.01 USDC per successful call, network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
 - Free: the first 50 calls per IP per day are free (no signup, resets at UTC midnight); after that a call returns 402
 - Discovery: `/.well-known/x402`, `/skill.md`, `/openapi.json`, `/llms.txt`
@@ -44,11 +44,11 @@ requirements.
 
 ```bash
 # Claude Code
-claude mcp add --transport http slf-guardian https://slf-mcp-x402.slfguardiann.workers.dev/mcp
+claude mcp add --transport http slf-guardian https://mcp.slfguardian.com/mcp
 ```
 
 ```json
-{ "mcpServers": { "slf-guardian": { "type": "http", "url": "https://slf-mcp-x402.slfguardiann.workers.dev/mcp" } } }
+{ "mcpServers": { "slf-guardian": { "type": "http", "url": "https://mcp.slfguardian.com/mcp" } } }
 ```
 
 
