@@ -1,5 +1,6 @@
 import io
 import json
+import re
 import time
 import urllib.error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -12,7 +13,13 @@ from slf_guardian_mcp.server import TOOLS, VERSION
 
 
 def test_version_and_tool_inventory():
-    assert VERSION == "1.2.4"
+    # Compare against the version declared in pyproject.toml so a release bump
+    # does not need a matching edit here (no TOML parser needed on Python 3.9).
+    root = Path(__file__).resolve().parents[1]
+    text = (root / "pyproject.toml").read_text(encoding="utf-8")
+    project = text.split("[project]", 1)[1]
+    declared = re.search(r'^version\s*=\s*"([^"]+)"', project, re.M).group(1)
+    assert VERSION == declared
     assert [tool["name"] for tool in TOOLS] == [
         "audit_code",
         "check_package",
