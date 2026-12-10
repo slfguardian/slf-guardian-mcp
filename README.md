@@ -37,10 +37,55 @@ x402 payment can call them directly; every other client just gets a 402 with the
 requirements.
 
 - Endpoint: `https://mcp.slfguardian.com/mcp`
-- Price: 0.01 USDC per successful call with an API key (1 credit per call). x402 calls on the `/v1/*` endpoints and hosted MCP tools are tiered 0.01–0.10 USDC per successful call. Network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
-- Free: `POST /v1/keys` with an empty body issues a keyless key bound to your IP with 50 calls (at most 3 keys per IP per day); once the credits run out, a call returns 402
+- Price: 0.01 USDC per successful call with an API key (1 credit per call). x402 calls on the `/v1/*` endpoints and hosted MCP tools are tiered 0.005–0.05 USDC per successful call (check_package 0.005; check_prompt, check_command and check_domain 0.01; scan_site 0.02; audit_code 0.05). Network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
+- Free: `POST /v1/keys` with an empty body issues a free key bound to the caller IP with 50 calls (at most 3 keys per IP per day); once the credits run out, a call returns 402
 - Discovery: `/.well-known/x402`, `/skill.md`, `/openapi.json`, `/llms.txt`
 - Registry: `com.slfguardian/slf-guardian-x402`
+
+### Let the agent pay for calls (opt-in, off by default)
+
+The Python server can sign x402 payments by itself instead of needing a key.
+It stays off unless you ask for it, and it refuses anything that does not match
+an allowlist (only `slfguardian.com`, only `/v1/audit|package|prompt|command|domain|scan`,
+only USDC on `eip155:8453`, only payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`,
+and only quotes at or below the fixed price cap).
+
+```bash
+pip install "slf-guardian-mcp[x402]"   # Python 3.10+
+export SLF_X402_AUTO_PAY=true          # the only value that enables signing
+export SLF_X402_MAX_DAILY_USDC=0.10    # local budget
+# the wallet is a Coinbase CDP managed wallet:
+export CDP_API_KEY_ID=...
+export CDP_API_KEY_SECRET=...
+export CDP_WALLET_SECRET=...
+```
+
+Limits worth knowing before you turn it on: one payment signature per tool call,
+no retry loops, a failed call is not billed, and the Python signer accepts only quotes of exactly
+0.01 USDC (check_prompt, check_command, check_domain); quotes for the other tools are refused rather than paid.
+Automatic signing in the Python server is disabled on Windows until the budget
+file can be locked with a private ACL.
+
+### Same on the npm bridge (2.2.0+)
+
+The Node bridge signs with a plain EVM key instead of a CDP wallet, and it uses
+the same fixed policy: only `mcp.slfguardian.com`, only Base USDC, only payTo
+`0x10aCe92514ca10242a5738C3B108f3195eF50974`, one signature per call, a per-call
+cap and a daily cap read from local state.
+
+```bash
+npm install -g @slfguardian/slf-guardian-mcp   # installs viem
+SLF_X402_AUTO_PAY=true \
+SLF_WALLET_KEY=0x... \                       # small hot wallet, never the main one
+SLF_X402_MAX_PRICE_USDC=0.01 \
+SLF_X402_MAX_DAILY_USDC=0.10 \
+slf-guardian-mcp
+```
+
+Verified end to end: unpaid `tools/call` -> 402 -> signed EIP-3009 authorization
+-> retry with `payment-signature` -> 200 with `paid_usd` and a settlement
+transaction in the result. Without `SLF_X402_AUTO_PAY=true` the bridge never
+signs anything and behaves exactly as before.
 
 ```bash
 # Claude Code
@@ -107,7 +152,7 @@ It speaks MCP over stdio and forwards each call to the hosted endpoint:
 npx -y @slfguardian/slf-guardian-mcp
 ```
 
-The examples pin the currently published version, `1.2.4`, so every client
+The examples pin the currently published version, `2.2.2`, so every client
 installs the same reviewed release. They use `uvx`, which creates an isolated
 environment and launches the PyPI entry point. If `uvx` is not installed, set
 up `uv` using its [official installation guide](https://docs.astral.sh/uv/getting-started/installation/).
@@ -127,8 +172,8 @@ curl -fsS -X POST https://slfguardian.com/v1/keys \
 Each key starts with 50 free calls. Each valid tool call uses one credit;
 the limit is 20 calls per minute. After the free credits, the API lists
 $0.01 per call. Paid API credits currently require a prepaid top-up arranged
-with `team@slfguardian.com`; this is not automatic card billing. Direct HTTP x402 payments are available for API callers. The published 1.2.4
-stdio MCP client also has an optional, disabled-by-default buyer bridge for
+with `team@slfguardian.com`; this is not automatic card billing. Direct HTTP x402 payments are available for API callers. The stdio MCP client
+(2.1.0 and later) also has an optional, disabled-by-default buyer bridge for
 paying the hosted API. Separately, a hosted MCP endpoint charges per call over
 x402 with no API key — see [Remote MCP over x402](#remote-mcp-over-x402-no-local-install).
 The published package itself is a local stdio client, not the seller-side remote
@@ -159,7 +204,7 @@ Run in a terminal where `SLF_API_KEY` is set:
 
 ```bash
 claude mcp add-json slf-guardian \
-  '{"type":"stdio","command":"uvx","args":["--from","slf-guardian-mcp==1.2.4","slf-guardian-mcp"],"env":{"SLF_API_KEY":"${SLF_API_KEY}"}}' \
+  '{"type":"stdio","command":"uvx","args":["--from","slf-guardian-mcp==2.2.2","slf-guardian-mcp"],"env":{"SLF_API_KEY":"${SLF_API_KEY}"}}' \
   --scope user
 claude mcp get slf-guardian
 ```
@@ -180,7 +225,7 @@ user-wide setup, create or edit `~/.cursor/mcp.json`:
     "slf-guardian": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["--from", "slf-guardian-mcp==1.2.4", "slf-guardian-mcp"],
+      "args": ["--from", "slf-guardian-mcp==2.2.2", "slf-guardian-mcp"],
       "env": { "SLF_API_KEY": "${env:SLF_API_KEY}" }
     }
   }
@@ -199,7 +244,7 @@ extension share this configuration:
 ```toml
 [mcp_servers.slf_guardian]
 command = "uvx"
-args = ["--from", "slf-guardian-mcp==1.2.4", "slf-guardian-mcp"]
+args = ["--from", "slf-guardian-mcp==2.2.2", "slf-guardian-mcp"]
 env_vars = ["SLF_API_KEY"]
 ```
 
@@ -220,7 +265,7 @@ For a user-wide Copilot setup, create or edit
     "slf-guardian": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["--from", "slf-guardian-mcp==1.2.4", "slf-guardian-mcp"],
+      "args": ["--from", "slf-guardian-mcp==2.2.2", "slf-guardian-mcp"],
       "env": { "SLF_API_KEY": "${SLF_API_KEY}" },
       "tools": ["*"]
     }
@@ -246,8 +291,8 @@ that supports remote servers needs no Python, no `uvx` and no API key:
 
 - Endpoint: `https://mcp.slfguardian.com/mcp` (transport `streamable-http`).
   `initialize`, `tools/list` and `ping` are free and unauthenticated.
-- Price: **0.01 to 0.10 USDC per `tools/call` depending on the tool**, quoted as an x402 `402` on Base mainnet
-  (`eip155:8453`, 10,000 atomic units of the canonical USDC
+- Price: **0.005 to 0.05 USDC per `tools/call` depending on the tool** (check_package 0.005; check_prompt, check_command and check_domain 0.01; scan_site 0.02; audit_code 0.05), quoted as an x402 `402` on Base mainnet
+  (`eip155:8453`, amounts in atomic units of the canonical USDC, e.g. 5,000 = 0.005 USDC,
   `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), settled through the CDP
   facilitator (`https://api.cdp.coinbase.com/platform/v2/x402`).
 - Free trial: **50 calls per IP address per day** run without payment and reset
@@ -272,7 +317,7 @@ Base Sepolia was used during earlier development only.
 
 ## Optional x402 buyer payments
 
-The published 1.2.4 package includes this optional buyer bridge. The normal
+The published package (2.1.0 and later) includes this optional buyer bridge. The normal
 stdio setup above remains the recommended default. Payment is disabled unless
 `SLF_X402_AUTO_PAY=true` is explicitly set and `SLF_API_KEY` is absent. A failed
 API-key request never falls back to paid mode. The optional extra requires

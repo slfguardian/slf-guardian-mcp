@@ -1,6 +1,6 @@
 {
   "name": "@slfguardian/slf-guardian-mcp",
-  "version": "1.3.4",
+  "version": "2.2.2",
   "mcpName": "io.github.slfguardian/slf-guardian-mcp",
   "description": "Pre-action security checks for AI agents over MCP: audit code, vet packages, detect prompt injection, check commands and domains. Node-only stdio bridge to the hosted endpoint.",
   "keywords": [
@@ -42,6 +42,9 @@
   ],
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
   },
   "scripts": {
     "start": "node bin/slf-guardian-mcp.js"

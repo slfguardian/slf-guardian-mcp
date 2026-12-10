@@ -15,16 +15,17 @@
  *   SLF_TIMEOUT   optional. Request timeout in ms (default 120000)
  *   SLF_DEBUG     optional. Set to 1 to log request/response timing on stderr
  *
- * Without a key the endpoint answers a free trial of 50 calls per IP per day
- * (resets daily at UTC midnight). After that it returns 402 and the response
- * carries the payment terms
- * (0.01 USDC on Base, x402) so the calling agent can decide what to do.
+ * Without a key the endpoint answers 402 with the payment terms. A free key from
+ * POST https://slfguardian.com/v1/keys gives 50 calls. Set SLF_X402_AUTO_PAY=true
+ * (plus SLF_WALLET_KEY and viem) to let this bridge sign the x402 payment itself;
+ * it is off by default and every quote is checked against a fixed policy first.
  */
 
 import process from "node:process";
 import readline from "node:readline";
+import { autoPayEnabled, buildPayment } from "./x402-pay.js";
 
-const VERSION = "1.3.4";
+const VERSION = "2.2.2";
 const ENDPOINT = (process.env.SLF_ENDPOINT || "https://mcp.slfguardian.com/mcp").trim();
 const API_KEY = (process.env.SLF_API_KEY || "").trim();
 const TIMEOUT = Number(process.env.SLF_TIMEOUT || 120000);
@@ -70,7 +71,7 @@ function describeChallenge(headerValue) {
       price_usdc: Number(accept.amount) / 1e6,
       openapi: parsed.openapi,
       hint:
-        "Add SLF_API_KEY to use the free daily trial or a key with credits, or pay this x402 challenge from the calling agent.",
+        "Set SLF_API_KEY (a free key from POST https://slfguardian.com/v1/keys gives 50 calls), or let this bridge pay: SLF_X402_AUTO_PAY=true, SLF_WALLET_KEY, and viem installed.",
     };
   } catch {
     return { raw: String(headerValue).slice(0, 200) };
@@ -82,25 +83,44 @@ async function forward(method, params) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT);
   try {
-    const res = await fetch(ENDPOINT, {
-      method: "POST",
-      signal: controller.signal,
-      headers: {
-        "content-type": "application/json",
-        accept: "application/json, text/event-stream",
-        "user-agent": `slf-guardian-mcp-npm/${VERSION}`,
-        ...(API_KEY ? { authorization: `Bearer ${API_KEY}` } : {}),
-      },
-      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, ...(params ? { params } : {}) }),
-    });
-    const text = await res.text();
+    const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method, ...(params ? { params } : {}) });
+    const baseHeaders = {
+      "content-type": "application/json",
+      accept: "application/json, text/event-stream",
+      "user-agent": `slf-guardian-mcp-npm/${VERSION}`,
+      ...(API_KEY ? { authorization: `Bearer ${API_KEY}` } : {}),
+    };
+    const doFetch = (extraHeaders = {}) =>
+      fetch(ENDPOINT, {
+        method: "POST",
+        signal: controller.signal,
+        headers: { ...baseHeaders, ...extraHeaders },
+        body,
+      });
+
+    let res = await doFetch();
+    let text = await res.text();
     log(`${method} ${res.status} ${Date.now() - started}ms`);
 
     if (res.status === 402) {
-      return {
-        paymentRequired: true,
-        challenge: describeChallenge(res.headers.get("payment-required")),
-      };
+      const required = res.headers.get("payment-required");
+      if (!autoPayEnabled()) {
+        return { paymentRequired: true, challenge: describeChallenge(required) };
+      }
+      // Opt-in: sign one quote, then retry exactly once with the payment header.
+      try {
+        const { header: paymentHeader, priceUsdc } = await buildPayment(required, ENDPOINT);
+        log(`x402 paying ${priceUsdc} USDC`);
+        res = await doFetch({ "payment-signature": paymentHeader });
+        text = await res.text();
+        log(`${method} paid retry ${res.status} ${Date.now() - started}ms`);
+      } catch (err) {
+        return {
+          paymentRequired: true,
+          challenge: describeChallenge(required),
+          autoPayError: String(err?.message || err),
+        };
+      }
     }
 
     if (!res.ok) {
