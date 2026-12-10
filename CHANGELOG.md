@@ -1,3 +1,15 @@
+## 2.2.2 — 2026-12-11
+
+- Documentation and metadata only; no behaviour change.
+- x402 prices now match the live 402 quotes everywhere: check_package 0.005,
+  check_prompt / check_command / check_domain 0.01, scan_site 0.02,
+  audit_code 0.05 USDC per successful call (range 0.005–0.05, previously
+  misstated as 0.01–0.10).
+- Free tier stated consistently: 50 calls per free API key; the hosted MCP
+  keyless trial is 50 calls per IP per day.
+- Repository synced with the published 2.2.x packages (PyPI, npm and the
+  hosted server all report 2.2.2).
+
 ## 1.2.4
 
 - Corrected the free tier to 50 calls per key (was 1,000) and the hosted x402

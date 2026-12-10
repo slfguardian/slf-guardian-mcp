@@ -53,11 +53,34 @@ Cursor, Windsurf, Zed, Continue: use the same `command` / `args` pair in
 
 ## Free trial, then pay per call
 
-- **50 calls per IP per day** with no signup, reset daily at UTC midnight. Responses carry `X-SLF-Free-Trial: true` and `X-SLF-Free-Trial-Remaining`.
-- After that the endpoint answers `402` with x402 payment terms: **0.01 to 0.10 USDC per tool call depending on the tool** on Base (`eip155:8453`). This package surfaces those terms as a
-  JSON-RPC error (`-32002 payment_required`) so the calling agent can decide.
-- A free API key with **50 calls** is available at
-  <https://slfguardian.com/v1/keys>.
+- Without a key the hosted endpoint answers `402` with x402 payment terms: **0.005 to 0.05 USDC per tool call depending on the tool** (check_package 0.005; check_prompt, check_command and check_domain 0.01; scan_site 0.02; audit_code 0.05) on Base (`eip155:8453`). This package surfaces those terms as a
+  JSON-RPC error (`-32002 payment_required`) so the calling agent can decide before paying. Payment is per successful call; failed calls are not billed.
+- Free tier, no signup and no email: `POST https://slfguardian.com/v1/keys` with an empty body returns a
+  `slf_live_...` key bound to your IP address. The key starts with **50 free calls**; send it as
+  `Authorization: Bearer` (the `SLF_API_KEY` variable below) and those calls cost nothing. After the 50,
+  the same x402 terms apply, or a prepaid top-up is arranged with <team@slfguardian.com>.
+
+### Let the bridge pay by itself (opt-in, off by default)
+
+Set `SLF_X402_AUTO_PAY=true` and the bridge signs the 402 itself instead of asking
+the agent: one EIP-3009 authorization per call, then one retry with the
+`payment-signature` header. Every quote is checked first, so a surprising response
+cannot move money elsewhere: only `mcp.slfguardian.com`, only Base USDC
+(`eip155:8453`), only payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`, only at or
+below your per-call cap, and only inside a daily budget kept in local state.
+
+```bash
+export SLF_X402_AUTO_PAY=true
+export SLF_WALLET_KEY=0x...            # small hot wallet, never the main one
+export SLF_X402_MAX_PRICE_USDC=0.01    # per call; covers check_package, check_prompt, check_command, check_domain
+                                       # (raise to 0.05 to also allow scan_site 0.02 and audit_code 0.05)
+export SLF_X402_MAX_DAILY_USDC=0.10    # per UTC day
+```
+
+Requirements: Node 18+, the `viem` dependency this package installs, and USDC on
+Base in that wallet. Without the variable the bridge never signs and only reports
+the terms, exactly as before. Failed calls are not billed; a successful one comes
+back with `paid_usd` and the settlement transaction in the result.
 
 ## Configuration
 
