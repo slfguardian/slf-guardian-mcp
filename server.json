@@ -20,7 +20,7 @@
       },
       "environmentVariables": [
         {
-          "description": "Optional SLF Guardian API key (slf_live_...). Create a free key with an empty POST to https://slfguardian.com/v1/keys to get 50 calls, then 0.01 USD per call. Without any key the server answers HTTP 402 and offers x402 pay-per-call.",
+          "description": "Optional SLF Guardian API key (slf_live_...). Create a free key with an empty POST to https://slfguardian.com/v1/keys to get 50 calls, then 0.01 USD per call, or pay per call with x402 (0.005 to 0.05 USDC depending on the tool). Without any key the server answers HTTP 402.",
           "format": "string",
           "isSecret": true,
           "name": "SLF_API_KEY"

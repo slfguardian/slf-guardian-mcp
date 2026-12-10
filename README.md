@@ -37,8 +37,8 @@ x402 payment can call them directly; every other client just gets a 402 with the
 requirements.
 
 - Endpoint: `https://mcp.slfguardian.com/mcp`
-- Price: 0.01 USDC per successful call with an API key (1 credit per call). x402 calls on the `/v1/*` endpoints and hosted MCP tools are tiered 0.005–0.05 USDC per successful call (check_package 0.005; check_prompt, check_command and check_domain 0.01; scan_site 0.02; audit_code 0.05). Network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
-- Free: `POST /v1/keys` with an empty body issues a free key bound to the caller IP with 50 calls (at most 3 keys per IP per day); once the credits run out, a call returns 402
+- Price: with an API key, each key starts with 50 free calls, then 0.01 USD per call (1 credit per call; prepaid top-up). Without a key, x402 calls on the `/v1/*` endpoints and hosted MCP tools are tiered 0.005–0.05 USDC per successful call (check_package 0.005; check_prompt, check_command and check_domain 0.01; scan_site 0.02; audit_code 0.05). Network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
+- Free: `POST /v1/keys` with an empty body issues a free key bound to the caller IP with 50 calls (at most 3 keys per IP per day). Keyless calls on the hosted MCP endpoint get 50 free calls per IP per day. Once the free calls run out, a call returns 402
 - Discovery: `/.well-known/x402`, `/skill.md`, `/openapi.json`, `/llms.txt`
 - Registry: `com.slfguardian/slf-guardian-x402`
 

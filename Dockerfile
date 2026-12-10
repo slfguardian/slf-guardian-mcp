@@ -8,7 +8,7 @@ LABEL org.opencontainers.image.title="SLF Guardian MCP" \
       org.opencontainers.image.source="https://github.com/slfguardian/slf-guardian-mcp" \
       org.opencontainers.image.licenses="MIT"
 
-RUN npm install -g @slfguardian/slf-guardian-mcp@2.1.0 && npm cache clean --force
+RUN npm install -g @slfguardian/slf-guardian-mcp@2.2.2 && npm cache clean --force
 
 ENV SLF_ENDPOINT=https://mcp.slfguardian.com/mcp
 
