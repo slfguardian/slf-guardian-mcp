@@ -2,7 +2,7 @@
   "identifier": "slf-guardian-mcp",
   "name": "SLF Guardian MCP",
   "version": "1.3.2",
-  "description": "Pre-action security checks an agent calls before it installs a package, runs a command, delivers code or trusts a page. Six tools return pass/warn/review/block with findings. Hosted endpoint, pay 0.01 to 0.10 USDC per call over x402 depending on the tool on Base or use a free API key.",
+  "description": "Pre-action security checks an agent calls before it installs a package, runs a command, delivers code or trusts a page. Six tools return pass/warn/review/block with findings. Hosted endpoint, pay 0.005 to 0.05 USDC per call over x402 depending on the tool on Base or use a free API key.",
   "tools": [
     {
       "name": "audit_code",
