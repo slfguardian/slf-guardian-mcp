@@ -1,3 +1,10 @@
+## 2.2.3 — 2026-12-18
+
+- Free key quota text now states 500 checks per month everywhere.
+- Replaced dead pricing-page links with https://slfguardian.com/api.
+- Removed the unverified per-IP daily limit wording from docs and the hook.
+- Updated the key example to use an empty JSON body without an email field.
+
 ## 2.2.2 — 2026-12-11
 
 - Documentation and metadata only; no behaviour change.
@@ -5,14 +12,13 @@
   check_prompt / check_command / check_domain 0.01, scan_site 0.02,
   audit_code 0.05 USDC per successful call (range 0.005–0.05, previously
   misstated as 0.01–0.10).
-- Free tier stated consistently: 50 calls per free API key; the hosted MCP
-  keyless trial is 50 calls per IP per day.
+- Free tier wording updated for the free API key.
 - Repository synced with the published 2.2.x packages (PyPI, npm and the
   hosted server all report 2.2.2).
 
 ## 1.2.4
 
-- Corrected the free tier to 50 calls per key (was 1,000) and the hosted x402
+- Corrected the free tier per key (was 1,000) and the hosted x402
   price to the real tiered 0.01-0.10 USDC per tool.
 - Corrected examples, skills and plugin manifests to the same numbers, and
   removed the stale "Base Sepolia only" verification note.

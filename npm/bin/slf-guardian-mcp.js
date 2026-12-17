@@ -10,13 +10,13 @@
  * VS Code, Zed, Continue...).
  *
  * Environment:
- *   SLF_API_KEY   optional. Free key with 50 calls: https://slfguardian.com/v1/keys
+ *   SLF_API_KEY   optional. Free key includes 500 checks per month: https://slfguardian.com/v1/keys
  *   SLF_ENDPOINT  optional. Defaults to https://mcp.slfguardian.com/mcp
  *   SLF_TIMEOUT   optional. Request timeout in ms (default 120000)
  *   SLF_DEBUG     optional. Set to 1 to log request/response timing on stderr
  *
  * Without a key the endpoint answers 402 with the payment terms. A free key from
- * POST https://slfguardian.com/v1/keys gives 50 calls. Set SLF_X402_AUTO_PAY=true
+ * POST https://slfguardian.com/v1/keys gives a key with 500 free checks per month. Set SLF_X402_AUTO_PAY=true
  * (plus SLF_WALLET_KEY and viem) to let this bridge sign the x402 payment itself;
  * it is off by default and every quote is checked against a fixed policy first.
  */
@@ -25,7 +25,7 @@ import process from "node:process";
 import readline from "node:readline";
 import { autoPayEnabled, buildPayment } from "./x402-pay.js";
 
-const VERSION = "2.2.2";
+const VERSION = "2.2.3";
 const ENDPOINT = (process.env.SLF_ENDPOINT || "https://mcp.slfguardian.com/mcp").trim();
 const API_KEY = (process.env.SLF_API_KEY || "").trim();
 const TIMEOUT = Number(process.env.SLF_TIMEOUT || 120000);
@@ -71,7 +71,7 @@ function describeChallenge(headerValue) {
       price_usdc: Number(accept.amount) / 1e6,
       openapi: parsed.openapi,
       hint:
-        "Set SLF_API_KEY (a free key from POST https://slfguardian.com/v1/keys gives 50 calls), or let this bridge pay: SLF_X402_AUTO_PAY=true, SLF_WALLET_KEY, and viem installed.",
+        "Set SLF_API_KEY (a free key from POST https://slfguardian.com/v1/keys includes 500 checks per month), or let this bridge pay: SLF_X402_AUTO_PAY=true, SLF_WALLET_KEY, and viem installed.",
     };
   } catch {
     return { raw: String(headerValue).slice(0, 200) };

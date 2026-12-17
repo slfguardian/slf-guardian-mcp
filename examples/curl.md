@@ -1,10 +1,10 @@
 # Calling the API directly
 
 ```bash
-# 1. Get a key (50 free calls per API key)
+# 1. Get a key (500 free checks per month)
 curl -X POST https://slfguardian.com/v1/keys \
   -H "Content-Type: application/json" \
-  -d '{"email":"you@example.com"}'
+  -d '{}'
 
 # 2. Is this package real and safe?
 curl -X POST https://slfguardian.com/v1/package \

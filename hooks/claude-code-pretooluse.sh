@@ -22,8 +22,8 @@
 # service. Low-risk commands pass silently (exit 0, no output). A command the
 # service marks as irreversible or risky asks the user to confirm first.
 #
-# Free tier: 50 calls per IP per day, no signup. Set SLF_API_KEY to bill a key
-# instead of the IP tier. Set SLF_HOOK_DISABLE=1 to bypass.
+# Free key: 500 checks per month, no signup: POST https://slfguardian.com/v1/keys
+# Send SLF_API_KEY to use your key. Set SLF_HOOK_DISABLE=1 to bypass.
 
 set -uo pipefail
 [ "${SLF_HOOK_DISABLE:-0}" = "1" ] && exit 0

@@ -555,8 +555,8 @@ def call_paid_api(
         return {
             "ok": False,
             "error": "x402_disabled",
-            "hint": "No payment was made. Set SLF_API_KEY for the 50 free calls, "
-            "or explicitly enable the optional x402 bridge after configuring "
+            "hint": "No payment was made. Set SLF_API_KEY for the free key "
+            "(500 checks per month), or explicitly enable the optional x402 bridge after configuring "
             "its budget and CDP wallet.",
         }
     try:

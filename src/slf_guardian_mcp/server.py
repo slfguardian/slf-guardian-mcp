@@ -33,7 +33,7 @@ MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 MAX_AUDIT_BYTES = 400 * 1024
 MAX_AUDIT_FILES = 40
 MAX_BATCH_ITEMS = 20
-VERSION = "2.2.2"
+VERSION = "2.2.3"
 PROTOCOL_VERSION = "2024-11-05"
 TOOL_ANNOTATIONS = {
     # Calls consume a metered credit even though they do not alter the target.
@@ -43,8 +43,8 @@ TOOL_ANNOTATIONS = {
     "openWorldHint": True,
 }
 SERVICE_LIMITS_NOTE = (
-    " Each valid API call uses one credit; every key starts with 50 free "
-    "calls; the limit is 20 calls per minute per key. On HTTP 400, fix the "
+    " Each valid API call uses one credit; every key includes 500 free "
+    "checks per month; the limit is 20 calls per minute per key. On HTTP 400, fix the "
     "input; on 401, fix the API key; on 402, stop and resolve credits/payment; "
     "on 429, wait for Retry-After and do not retry in a loop. A pass is not "
     "proof of safety. If verdict is block, do not proceed; if review, show the "
@@ -949,8 +949,8 @@ def main() -> None:
                     "delivering code. If verdict is block, do not proceed. If review, "
                     "show the findings to the user and ask for a decision. If warn, follow "
                     "the agent's normal approval policy. A pass is not proof of safety. "
-                    "Each valid API call uses one credit; API keys include 50 free calls "
-                    "and are limited to 20 calls per minute. On 401, fix the key; on 402, "
+                    "Each valid API call uses one credit; API keys include 500 free checks "
+                    "per month and are limited to 20 calls per minute. On 401, fix the key; on 402, "
                     "stop and resolve credits/payment; on 429, wait for Retry-After and do "
                     "not retry in a loop. This stdio server does not sign or submit payments."
                 ),

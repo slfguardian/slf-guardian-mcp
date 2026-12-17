@@ -1,6 +1,6 @@
 {
   "name": "@slfguardian/slf-guardian-mcp",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "mcpName": "io.github.slfguardian/slf-guardian-mcp",
   "description": "Pre-action security checks for AI agents over MCP: audit code, vet packages, detect prompt injection, check commands and domains. Node-only stdio bridge to the hosted endpoint.",
   "keywords": [
@@ -18,7 +18,7 @@
     "codex",
     "x402"
   ],
-  "homepage": "https://mcp.slfguardian.com/pricing",
+  "homepage": "https://slfguardian.com/api",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/slfguardian/slf-guardian-mcp.git",

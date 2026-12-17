@@ -38,7 +38,7 @@ requirements.
 
 - Endpoint: `https://mcp.slfguardian.com/mcp`
 - Price: with an API key, each key includes 500 free checks per month, then 0.01 USD per check (1 credit per check; prepaid top-up). Without a key, x402 calls on the `/v1/*` endpoints and hosted MCP tools are tiered 0.005–0.05 USDC per successful call (check_package 0.005; check_prompt, check_command and check_domain 0.01; scan_site 0.02; audit_code 0.05). Network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
-- Free: `POST /v1/keys` with an empty body issues a free key with 500 checks per month (at most 3 keys per IP per day). A keyless `tools/call` on the hosted MCP endpoint without payment returns 402 with the x402 payment terms.
+- Free: `POST /v1/keys` with an empty body issues a free key with 500 checks per month. A keyless `tools/call` on the hosted MCP endpoint without payment returns 402 with the x402 payment terms.
 - Discovery: `/.well-known/x402`, `/skill.md`, `/openapi.json`, `/llms.txt`
 - Registry: `com.slfguardian/slf-guardian-x402`
 
@@ -301,7 +301,7 @@ that supports remote servers needs no Python, no `uvx` and no API key:
   terms. A free API key (500 checks per month, `POST https://slfguardian.com/v1/keys`)
   can be sent as `Authorization: Bearer`.
 - Discovery: `https://mcp.slfguardian.com/.well-known/mcp/server-card.json`,
-  `/.well-known/x402` and `/pricing`.
+  `/.well-known/x402` and `https://slfguardian.com/api`.
 
 An x402-capable client pays the quote by sending a `PAYMENT-SIGNATURE` header and
 receives a `PAYMENT-RESPONSE` on success. A failed or invalid tool call is not

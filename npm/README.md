@@ -113,7 +113,7 @@ release. Notifications are forwarded without a reply.
 
 ## Links
 
-- Pricing and guarantees: <https://mcp.slfguardian.com/pricing>
+- Pricing and guarantees: <https://slfguardian.com/api>
 - Discovery document: <https://mcp.slfguardian.com/.well-known/x402>
 - OpenAPI 3.1: <https://mcp.slfguardian.com/openapi.json>
 - Status: <https://mcp.slfguardian.com/status>

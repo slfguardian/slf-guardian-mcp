@@ -6,7 +6,7 @@ başka bir yazıya gönderme yapmıyor.
 Ürün tek cümle: **Ajanın eyleme geçmeden önce sorduğu güvenlik kontrolü.**
 Altı tool: `audit_code`, `check_package`, `check_prompt`, `check_command`,
 `check_domain`, `scan_site`. Uç nokta: `https://mcp.slfguardian.com/mcp`.
-İlk 50 çağrı/IP/gün ücretsiz, sonrası çağrı başına 0.005–0.05 USDC, araca göre (x402, Base).
+Ücretsiz API anahtarı ayda 500 kontrol içerir; x402 çağrıları çağrı başına 0.005–0.05 USDC, araca göre (Base).
 
 ---
 
@@ -39,7 +39,7 @@ the agent can stop instead of guessing.
 Access is the interesting part: no signup and no API key. The endpoint speaks
 x402 — an unpaid call returns 402 with the payment terms, the agent signs an
 EIP-3009 authorization for 0.005–0.05 USDC (depending on the tool) on Base, retries the same request and gets
-the result plus the settlement tx hash. There is a free trial of 50 calls per IP per day
+the result plus the settlement tx hash. There are free API keys with 500 checks per month
 so a review or a demo costs nothing. Failed calls are never charged, and
 the same payment signature is never charged twice.
 
@@ -49,7 +49,7 @@ launch a command.
 
 Happy to answer anything about the x402 side or the checks themselves.
 
-- https://mcp.slfguardian.com/pricing
+- https://slfguardian.com/api
 - https://github.com/slfguardian/slf-guardian-mcp
 
 ---
@@ -71,8 +71,8 @@ instead of a vague warning.
 
 The part I would most like feedback on is the access model. Instead of an API
 key and a billing account, the endpoint is x402: an unpaid call returns 402 with
-the terms, the agent pays 0.005–0.05 USDC (depending on the tool) on Base and retries. First 50 calls per IP per day
-are free, no signup. That means an agent can discover the server, try it
+the terms, the agent pays 0.005–0.05 USDC (depending on the tool) on Base and retries. Free API keys include 500 checks per month,
+no signup. That means an agent can discover the server, try it
 and pay for it without a human creating an account.
 
 Setup is one line in any client:
@@ -102,13 +102,13 @@ vetting, prompt-injection detection, command risk, domain trust, passive site
 scan. Verdict + findings, nothing executed, nothing stored.
 
 3/ Access is x402: no signup, no key. Unpaid call → 402 with terms → agent pays
-0.005–0.05 USDC (depending on the tool) on Base → result + tx hash. First 50 calls/IP/day are free.
+0.005–0.05 USDC (depending on the tool) on Base → result + tx hash. Free API keys include 500 checks per month.
 
 4/ One line in any client:
 `claude mcp add slf-guardian -- npx -y slf-guardian-mcp`
 
 5/ Try it and tell me what your agent should have checked:
-https://mcp.slfguardian.com/pricing
+https://slfguardian.com/api
 
 ---
 
@@ -145,8 +145,8 @@ hiçbir şey saklanmıyor.
 
 İlginç kısmı ödeme modeli: kayıt yok, API anahtarı yok. Uç nokta x402 konuşuyor;
 ödemesiz çağrı 402 ile şartları döndürüyor, ajan Base'de araca göre 0.005–0.05 USDC ödeyip aynı
-çağrıyı tekrarlıyor. İlk 50 çağrı/IP/gün ücretsiz, yani denemek için hiçbir şey
-gerekiyor.
+çağrıyı tekrarlıyor. Ücretsiz API anahtarı ayda 500 kontrol içerir; denemek için kayıt
+gerekmiyor.
 
 Uç nokta: https://mcp.slfguardian.com/mcp
 Keşif: https://mcp.slfguardian.com/.well-known/x402
