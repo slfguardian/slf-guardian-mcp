@@ -37,7 +37,7 @@ x402 payment can call them directly; every other client just gets a 402 with the
 requirements.
 
 - Endpoint: `https://mcp.slfguardian.com/mcp`
-- Price: with an API key, each key includes 500 free checks per month, then 0.01 USD per check (1 credit per check; prepaid top-up). Without a key, x402 calls on the `/v1/*` endpoints and hosted MCP tools are tiered 0.005–0.05 USDC per successful call (check_package 0.005; check_prompt, check_command and check_domain 0.01; scan_site 0.02; audit_code 0.05). Network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
+- Price: with an API key, each key includes 500 free checks per month; card plans via Polar are Starter ($9/month, 2,000 checks) and Team ($19/month, 10,000 checks), or prepaid top-ups at 0.01 USD per check (1 credit per check). One API key and monthly check pool work across both the Security API / MCP server and [Package Guard](https://slfguardian.com/package-guard). Without a key, x402 calls on the `/v1/*` endpoints and hosted MCP tools are tiered 0.005–0.05 USDC per successful call (check_package 0.005; check_prompt, check_command and check_domain 0.01; scan_site 0.02; audit_code 0.05). Network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
 - Free: `POST /v1/keys` with an empty body issues a free key with 500 checks per month. A keyless `tools/call` on the hosted MCP endpoint without payment returns 402 with the x402 payment terms.
 - Discovery: `/.well-known/x402`, `/skill.md`, `/openapi.json`, `/llms.txt`
 - Registry: `com.slfguardian/slf-guardian-x402`
@@ -172,9 +172,13 @@ curl -fsS -X POST https://slfguardian.com/v1/keys \
 ```
 
 Each key includes 500 free checks per month. Each valid tool call uses one credit;
-the limit is 20 calls per minute. After the free credits, the API lists
-$0.01 per call. Paid API credits currently require a prepaid top-up arranged
-with `team@slfguardian.com`; this is not automatic card billing. Direct HTTP x402 payments are available for API callers. The stdio MCP client
+the limit is 20 calls per minute. Paid monthly plans are billed by card via [Polar](https://polar.sh):
+
+- **Starter:** $9 / month — 2,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_HrAM4nYxKI1GIO4cCxioS6yPQVaPfHAQ2UNGB4P5xaC))
+- **Team:** $19 / month — 10,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_nvGicOsZUjkHvuWJ5ZRe5IHUa8XXsosIMmpL713ZAEc))
+- **Extra checks:** $0.01 per check, prepaid — write to `team@slfguardian.com` for a top-up
+
+One API key and monthly check pool work across both the Security API / MCP server and [Package Guard](https://slfguardian.com/package-guard). Full plans and limits are at [slfguardian.com/api](https://slfguardian.com/api). Direct HTTP x402 payments are also available for API callers. The stdio MCP client
 (2.1.0 and later) also has an optional, disabled-by-default buyer bridge for
 paying the hosted API. Separately, a hosted MCP endpoint charges per call over
 x402 with no API key — see [Remote MCP over x402](#remote-mcp-over-x402-no-local-install).
@@ -398,36 +402,3 @@ This dry run makes no requests and uses no credits. Live API cases require both
 each valid request may consume a free credit or incur the documented fee after
 free credits. The passive `slfguardian.com` scan is excluded unless
 `--include-authorized-site-scan` is explicitly supplied by an authorized
-operator. See [benchmark and activation measurement](docs/benchmark-and-activation.md)
-for the corpus limits and requirements for publishing accuracy or usage claims.
-
-## Honest limits
-
-These are detectors, not proofs. A `pass` means no known pattern matched, not
-that the input is safe; a finding is evidence to look at, not a conviction.
-Nothing submitted is executed, and the analysis is static.
-
-The MCP server is a policy signal and API client; it does not enforce the decision
-against another agent or operating-system process. Integrators that need hard
-enforcement must place their own approval/policy gateway between the agent and
-the shell, browser, package manager, or deployment tool. Code is audited in
-memory and is not retained by the API; billing and operational logs contain only
-metadata and aggregate result counts.
-
-## Environment
-
-| Variable | Default | Purpose |
-|---|---|---|
-| `SLF_API_KEY` | — | Required. Your key. |
-| `SLF_API_BASE` | `https://slfguardian.com` | Trusted HTTPS endpoint. Redirects are refused to prevent forwarding your bearer key. Plain HTTP is accepted only for local loopback testing. |
-| `SLF_TIMEOUT` | `120` | Positive finite connection/read timeout in seconds, maximum 600. Response-body reads also use a request-start deadline and are capped at 2 MiB. |
-
-The client validates arguments again at runtime even if an MCP host does not
-enforce the advertised JSON Schema. Invalid inputs do not make an API request.
-Non-2xx HTTP responses are always errors; a response body cannot turn one into
-a `pass`. Successful responses must contain the endpoint's required verdict or
-scan fields, otherwise the MCP tool returns an error instead of a safety result.
-
-HTTP API and OpenAPI description: <https://slfguardian.com/api>
-
-MIT licensed.
