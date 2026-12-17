@@ -51,13 +51,13 @@ Cursor, Windsurf, Zed, Continue: use the same `command` / `args` pair in
 }
 ```
 
-## Free trial, then pay per call
+## Free API key, then pay per call
 
 - Without a key the hosted endpoint answers `402` with x402 payment terms: **0.005 to 0.05 USDC per tool call depending on the tool** (check_package 0.005; check_prompt, check_command and check_domain 0.01; scan_site 0.02; audit_code 0.05) on Base (`eip155:8453`). This package surfaces those terms as a
   JSON-RPC error (`-32002 payment_required`) so the calling agent can decide before paying. Payment is per successful call; failed calls are not billed.
 - Free tier, no signup and no email: `POST https://slfguardian.com/v1/keys` with an empty body returns a
-  `slf_live_...` key bound to your IP address. The key starts with **50 free calls**; send it as
-  `Authorization: Bearer` (the `SLF_API_KEY` variable below) and those calls cost nothing. After the 50,
+  `slf_live_...` key bound to your IP address. The key includes **500 free checks per month**; send it as
+  `Authorization: Bearer` (the `SLF_API_KEY` variable below) and those calls cost nothing. After the free checks,
   the same x402 terms apply, or a prepaid top-up is arranged with <team@slfguardian.com>.
 
 ### Let the bridge pay by itself (opt-in, off by default)

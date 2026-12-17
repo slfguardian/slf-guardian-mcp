@@ -5,10 +5,10 @@
 
 <!-- mcp-name: io.github.slfguardian/slf-guardian-mcp -->
 
-SLF Guardian is an IT security provider: authorised penetration testing and
-periodic external security scanning for companies (see
-[slfguardian.com/pentest](https://slfguardian.com/pentest)). The same checks are
-exposed to agents through this MCP server.
+SLF Guardian · [slfguardian.com](https://slfguardian.com). Authorised
+[penetration testing](https://slfguardian.com/pentest) and periodic external
+security scanning, plus pre-action security checks for AI agents, which this MCP
+server exposes.
 
 Give coding agents an evidence-backed security check before they install a
 package, run a shell or SQL command, or deliver code. SLF Guardian is a six-tool
@@ -37,8 +37,8 @@ x402 payment can call them directly; every other client just gets a 402 with the
 requirements.
 
 - Endpoint: `https://mcp.slfguardian.com/mcp`
-- Price: with an API key, each key starts with 50 free calls, then 0.01 USD per call (1 credit per call; prepaid top-up). Without a key, x402 calls on the `/v1/*` endpoints and hosted MCP tools are tiered 0.005–0.05 USDC per successful call (check_package 0.005; check_prompt, check_command and check_domain 0.01; scan_site 0.02; audit_code 0.05). Network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
-- Free: `POST /v1/keys` with an empty body issues a free key bound to the caller IP with 50 calls (at most 3 keys per IP per day). Keyless calls on the hosted MCP endpoint get 50 free calls per IP per day. Once the free calls run out, a call returns 402
+- Price: with an API key, each key includes 500 free checks per month, then 0.01 USD per check (1 credit per check; prepaid top-up). Without a key, x402 calls on the `/v1/*` endpoints and hosted MCP tools are tiered 0.005–0.05 USDC per successful call (check_package 0.005; check_prompt, check_command and check_domain 0.01; scan_site 0.02; audit_code 0.05). Network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
+- Free: `POST /v1/keys` with an empty body issues a free key with 500 checks per month (at most 3 keys per IP per day). A keyless `tools/call` on the hosted MCP endpoint without payment returns 402 with the x402 payment terms.
 - Discovery: `/.well-known/x402`, `/skill.md`, `/openapi.json`, `/llms.txt`
 - Registry: `com.slfguardian/slf-guardian-x402`
 
@@ -159,17 +159,19 @@ up `uv` using its [official installation guide](https://docs.astral.sh/uv/gettin
 
 ### 1. Create your free API key
 
-Replace the email with yours and run this once. The response contains a key
-shown only once; store it in your operating system or client secret store. Do
-not paste the real key into a shared or committed JSON/TOML file.
+Send a POST with an empty JSON body, or, to register the key with an email
+address, a JSON body whose `email` field is your email address. Run it once. The
+response contains a key shown only once; store it in your operating system or
+client secret store. Do not paste the real key into a shared or committed
+JSON/TOML file.
 
 ```bash
 curl -fsS -X POST https://slfguardian.com/v1/keys \
   -H "Content-Type: application/json" \
-  -d '{"email":"you@example.com"}'
+  -d '{}'
 ```
 
-Each key starts with 50 free calls. Each valid tool call uses one credit;
+Each key includes 500 free checks per month. Each valid tool call uses one credit;
 the limit is 20 calls per minute. After the free credits, the API lists
 $0.01 per call. Paid API credits currently require a prepaid top-up arranged
 with `team@slfguardian.com`; this is not automatic card billing. Direct HTTP x402 payments are available for API callers. The stdio MCP client
@@ -295,9 +297,9 @@ that supports remote servers needs no Python, no `uvx` and no API key:
   (`eip155:8453`, amounts in atomic units of the canonical USDC, e.g. 5,000 = 0.005 USDC,
   `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), settled through the CDP
   facilitator (`https://api.cdp.coinbase.com/platform/v2/x402`).
-- Free trial: **50 calls per IP address per day** run without payment and reset
-  daily at UTC midnight; successful free calls return `X-SLF-Free-Trial: true`
-  and `X-SLF-Free-Trial-Remaining`.
+- Without payment, a keyless `tools/call` returns `402` with the x402 payment
+  terms. A free API key (500 checks per month, `POST https://slfguardian.com/v1/keys`)
+  can be sent as `Authorization: Bearer`.
 - Discovery: `https://mcp.slfguardian.com/.well-known/mcp/server-card.json`,
   `/.well-known/x402` and `/pricing`.
 
