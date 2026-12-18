@@ -57,8 +57,11 @@ Cursor, Windsurf, Zed, Continue: use the same `command` / `args` pair in
   JSON-RPC error (`-32002 payment_required`) so the calling agent can decide before paying. Payment is per successful call; failed calls are not billed.
 - Free tier, no signup and no email: `POST https://slfguardian.com/v1/keys` with an empty body returns a
   `slf_live_...` key bound to your IP address. The key includes **500 free checks per month**; send it as
-  `Authorization: Bearer` (the `SLF_API_KEY` variable below) and those calls cost nothing. After the free checks,
-  the same x402 terms apply, or a prepaid top-up is arranged with <team@slfguardian.com>.
+  `Authorization: Bearer` (the `SLF_API_KEY` variable below) and those calls cost nothing. For higher monthly volume with an API key, card plans are billed via [Polar](https://polar.sh):
+  - **Starter:** $9 / month — 2,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_HrAM4nYxKI1GIO4cCxioS6yPQVaPfHAQ2UNGB4P5xaC))
+  - **Team:** $19 / month — 10,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_nvGicOsZUjkHvuWJ5ZRe5IHUa8XXsosIMmpL713ZAEc))
+  - **Extra checks:** $0.01 per check, prepaid via <team@slfguardian.com>
+  One API key and monthly check pool work across both the Security API / MCP server and [Package Guard](https://slfguardian.com/package-guard).
 
 ### Let the bridge pay by itself (opt-in, off by default)
 
