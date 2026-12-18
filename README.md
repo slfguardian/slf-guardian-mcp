@@ -37,7 +37,7 @@ x402 payment can call them directly; every other client just gets a 402 with the
 requirements.
 
 - Endpoint: `https://mcp.slfguardian.com/mcp`
-- Price: with an API key, each key includes 500 free checks per month; card plans via Polar are Starter ($9/month, 2,000 checks) and Team ($19/month, 10,000 checks), or prepaid top-ups at 0.01 USD per check (1 credit per check). One API key and monthly check pool work across both the Security API / MCP server and [Package Guard](https://slfguardian.com/package-guard). Without a key, x402 calls on the `/v1/*` endpoints and hosted MCP tools are tiered 0.005–0.05 USDC per successful call (check_package 0.005; check_prompt, check_command and check_domain 0.01; scan_site 0.02; audit_code 0.05). Network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
+- Price: with an API key, each key includes 500 free checks per month; card plans via Polar are Starter ($9/month, 2,000 checks) and Team ($19/month, 10,000 checks), or prepaid top-ups at 0.01 USD per check (1 credit per check). One API key can be used with both the Security API / MCP server and [Package Guard](https://slfguardian.com/package-guard). Each product has its own monthly quota of checks. Without a key, x402 calls on the `/v1/*` endpoints and hosted MCP tools are tiered 0.005–0.05 USDC per successful call (check_package 0.005; check_prompt, check_command and check_domain 0.01; scan_site 0.02; audit_code 0.05). Network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
 - Free: `POST /v1/keys` with an empty body issues a free key with 500 checks per month. A keyless `tools/call` on the hosted MCP endpoint without payment returns 402 with the x402 payment terms.
 - Discovery: `/.well-known/x402`, `/skill.md`, `/openapi.json`, `/llms.txt`
 - Registry: `com.slfguardian/slf-guardian-x402`
@@ -178,7 +178,7 @@ the limit is 20 calls per minute. Paid monthly plans are billed by card via [Pol
 - **Team:** $19 / month — 10,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_nvGicOsZUjkHvuWJ5ZRe5IHUa8XXsosIMmpL713ZAEc))
 - **Extra checks:** $0.01 per check, prepaid — write to `team@slfguardian.com` for a top-up
 
-One API key and monthly check pool work across both the Security API / MCP server and [Package Guard](https://slfguardian.com/package-guard). Full plans and limits are at [slfguardian.com/api](https://slfguardian.com/api). Direct HTTP x402 payments are also available for API callers. The stdio MCP client
+One API key can be used with both the Security API / MCP server and [Package Guard](https://slfguardian.com/package-guard). Each product has its own monthly quota of checks. Full plans and limits are at [slfguardian.com/api](https://slfguardian.com/api). Direct HTTP x402 payments are also available for API callers. The stdio MCP client
 (2.1.0 and later) also has an optional, disabled-by-default buyer bridge for
 paying the hosted API. Separately, a hosted MCP endpoint charges per call over
 x402 with no API key — see [Remote MCP over x402](#remote-mcp-over-x402-no-local-install).

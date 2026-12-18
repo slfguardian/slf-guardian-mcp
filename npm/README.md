@@ -61,7 +61,7 @@ Cursor, Windsurf, Zed, Continue: use the same `command` / `args` pair in
   - **Starter:** $9 / month — 2,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_HrAM4nYxKI1GIO4cCxioS6yPQVaPfHAQ2UNGB4P5xaC))
   - **Team:** $19 / month — 10,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_nvGicOsZUjkHvuWJ5ZRe5IHUa8XXsosIMmpL713ZAEc))
   - **Extra checks:** $0.01 per check, prepaid via <team@slfguardian.com>
-  One API key and monthly check pool work across both the Security API / MCP server and [Package Guard](https://slfguardian.com/package-guard).
+  One API key can be used with both the Security API / MCP server and [Package Guard](https://slfguardian.com/package-guard). Each product has its own monthly quota of checks.
 
 ### Let the bridge pay by itself (opt-in, off by default)
 
