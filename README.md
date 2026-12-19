@@ -5,10 +5,10 @@
 
 <!-- mcp-name: io.github.slfguardian/slf-guardian-mcp -->
 
-SLF Guardian · [slfguardian.com](https://slfguardian.com). Authorised
-[penetration testing](https://slfguardian.com/pentest) and periodic external
-security scanning, plus pre-action security checks for AI agents, which this MCP
-server exposes.
+SLF Guardian MCP · [mcp.slfguardian.com](https://mcp.slfguardian.com). A six-tool
+MCP server that AI agents call before they act: audit_code, check_package,
+check_prompt, check_command, check_domain and scan_site. Each tool returns pass,
+warn, review or block with findings.
 
 Give coding agents an evidence-backed security check before they install a
 package, run a shell or SQL command, or deliver code. SLF Guardian is a six-tool
