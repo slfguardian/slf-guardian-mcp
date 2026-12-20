@@ -1,4 +1,4 @@
-"""2.2.5: keyless first calls (automatic free key) for the stdio server."""
+"""2.2.6: keyless first calls (automatic free key) for the stdio server."""
 import io
 
 import slf_guardian_mcp.server as server

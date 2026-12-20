@@ -1,3 +1,7 @@
+## 2.2.6 — 2026-12-21
+
+- Release built and signed by GitHub Actions (npm provenance, PyPI attestations). No functional change.
+
 ## 2.2.5 — 2026-12-20
 
 - Keyless free trial works out of the box (no API key needed for the first calls): the npm bridge sends `mcp-protocol-version` so the hosted endpoint grants the keyless trial, and the PyPI stdio server requests a free key on the first call.

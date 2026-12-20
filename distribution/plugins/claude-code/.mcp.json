@@ -4,7 +4,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "slf-guardian-mcp==2.2.5",
+        "slf-guardian-mcp==2.2.6",
         "slf-guardian-mcp"
       ],
       "env": {
