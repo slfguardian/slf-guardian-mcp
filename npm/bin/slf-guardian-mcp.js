@@ -15,7 +15,8 @@
  *   SLF_TIMEOUT   optional. Request timeout in ms (default 120000)
  *   SLF_DEBUG     optional. Set to 1 to log request/response timing on stderr
  *
- * Without a key the endpoint answers 402 with the payment terms. A free key from
+ * Without a key the bridge sends mcp-protocol-version so the hosted endpoint grants
+ * the free keyless trial (50 calls/IP/day). A free key from
  * POST https://slfguardian.com/v1/keys gives a key with 500 free checks per month. Set SLF_X402_AUTO_PAY=true
  * (plus SLF_WALLET_KEY and viem) to let this bridge sign the x402 payment itself;
  * it is off by default and every quote is checked against a fixed policy first.
@@ -25,7 +26,7 @@ import process from "node:process";
 import readline from "node:readline";
 import { autoPayEnabled, buildPayment } from "./x402-pay.js";
 
-const VERSION = "2.2.3";
+const VERSION = "2.2.5";
 const ENDPOINT = (process.env.SLF_ENDPOINT || "https://mcp.slfguardian.com/mcp").trim();
 const API_KEY = (process.env.SLF_API_KEY || "").trim();
 const TIMEOUT = Number(process.env.SLF_TIMEOUT || 120000);
@@ -88,7 +89,7 @@ async function forward(method, params) {
       "content-type": "application/json",
       accept: "application/json, text/event-stream",
       "user-agent": `slf-guardian-mcp-npm/${VERSION}`,
-      ...(API_KEY ? { authorization: `Bearer ${API_KEY}` } : {}),
+      ...(API_KEY ? { authorization: `Bearer ${API_KEY}` } : { "mcp-protocol-version": "2025-06-18" }),
     };
     const doFetch = (extraHeaders = {}) =>
       fetch(ENDPOINT, {

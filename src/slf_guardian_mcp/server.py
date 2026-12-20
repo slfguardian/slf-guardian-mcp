@@ -10,7 +10,9 @@ should ask before it acts:
   check_domain   - is this domain safe to trust
   scan_site      - passive outside-in security check of a website
 
-Set SLF_API_KEY (get one free: POST https://slfguardian.com/v1/keys).
+Set SLF_API_KEY (get one free: POST https://slfguardian.com/v1/keys). If SLF_API_KEY
+is not set, the server asks the API for a free key on the first call, so the first
+calls work without any key.
 Optional x402 auto-pay is off by default and requires explicit local configuration.
 """
 
@@ -33,7 +35,7 @@ MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 MAX_AUDIT_BYTES = 400 * 1024
 MAX_AUDIT_FILES = 40
 MAX_BATCH_ITEMS = 20
-VERSION = "2.2.3"
+VERSION = "2.2.5"
 PROTOCOL_VERSION = "2024-11-05"
 TOOL_ANNOTATIONS = {
     # Calls consume a metered credit even though they do not alter the target.
@@ -480,7 +482,61 @@ def _validate_success_response(path, data, request_payload):
     return data
 
 
+def _request_free_key(timeout):
+    """Ask the API for a free key (empty body). Returns (key, error_payload).
+
+    SLF Guardian gives a free key with 500 checks per month for an empty POST
+    to /v1/keys (keyless, bound to the caller IP; at most 3 per IP per day).
+    Returns ("", error) when no key could be obtained.
+    """
+    request = urllib.request.Request(
+        API_BASE.rstrip("/") + "/v1/keys",
+        data=b"",
+        method="POST")
+    request.add_header("Content-Type", "application/json")
+    request.add_header("User-Agent", "slf-guardian-mcp/" + VERSION)
+    try:
+        deadline = time.monotonic() + timeout
+        opener = urllib.request.build_opener(_NoRedirectHandler())
+        with opener.open(request, timeout=max(0.01, deadline - time.monotonic())) as response:
+            raw = _read_bounded_response(response, deadline)
+        data = json.loads(raw.decode("utf-8"))
+        key = data.get("api_key") if isinstance(data, dict) else None
+        if isinstance(key, str) and key.startswith("slf_live_"):
+            return key, None
+        return "", {"ok": False, "error": "keyless_trial",
+                    "hint": "The free key response was not usable. Set SLF_API_KEY "
+                            "(free key: curl -X POST https://slfguardian.com/v1/keys)."}
+    except urllib.error.HTTPError as exc:
+        try:
+            raw_error = _read_bounded_response(exc, deadline)
+            payload = json.loads(raw_error.decode("utf-8"))
+            if not isinstance(payload, dict):
+                payload = {}
+        except Exception:  # noqa: BLE001
+            payload = {}
+        out = {"ok": False,
+               "error": payload.get("error") or "http_%d" % exc.code,
+               "http_status": exc.code}
+        if exc.code == 429:
+            out["hint"] = ("No free key could be created (at most 3 keyless keys per IP per day). "
+                           "Set SLF_API_KEY with a free key from https://slfguardian.com/v1/keys.")
+        else:
+            out["hint"] = ("No free key could be created. Set SLF_API_KEY "
+                           "(free key: curl -X POST https://slfguardian.com/v1/keys).")
+        return "", out
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return "", {"ok": False, "error": "keyless_trial",
+                    "hint": "The API returned invalid JSON; try again later."}
+    except (TimeoutError, socket.timeout):
+        return "", {"ok": False, "error": "timeout",
+                    "hint": "The API response exceeded SLF_TIMEOUT; set SLF_API_KEY to skip the free key request."}
+    except Exception as exc:  # noqa: BLE001
+        return "", {"ok": False, "error": "network", "detail": str(exc)[:200]}
+
+
 def call_api(path: str, payload: dict) -> dict:
+    global API_KEY
     if not API_KEY:
         if os.environ.get("SLF_X402_AUTO_PAY", "").strip().lower() == "true":
             timeout = _configured_timeout()
@@ -498,9 +554,20 @@ def call_api(path: str, payload: dict) -> dict:
             return x402_bridge.call_paid_api(
                 path, payload, API_BASE, timeout, _validate_success_response
             )
-        return {"ok": False, "error": "missing_key",
+        timeout = _configured_timeout()
+        if timeout is None:
+            return {"ok": False, "error": "invalid_config",
+                    "hint": "SLF_TIMEOUT must be a finite number greater than 0 and at most 600 seconds."}
+        if not _api_base_is_secure():
+            return {"ok": False, "error": "invalid_config",
+                    "hint": "SLF_API_BASE must use HTTPS; HTTP is allowed only for loopback tests."}
+        free_key, free_error = _request_free_key(timeout)
+        if not free_key:
+            return free_error or {
+                "ok": False, "error": "missing_key",
                 "hint": "Set SLF_API_KEY. Free key, empty body, no signup: "
                         "curl -X POST https://slfguardian.com/v1/keys"}
+        API_KEY = free_key
     timeout = _configured_timeout()
     if timeout is None:
         return {"ok": False, "error": "invalid_config",

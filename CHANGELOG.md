@@ -1,3 +1,7 @@
+## 2.2.5 — 2026-12-20
+
+- Keyless free trial works out of the box (no API key needed for the first calls): the npm bridge sends `mcp-protocol-version` so the hosted endpoint grants the keyless trial, and the PyPI stdio server requests a free key on the first call.
+
 ## 2.2.3 — 2026-12-18
 
 - Free key quota text now states 500 checks per month everywhere.
