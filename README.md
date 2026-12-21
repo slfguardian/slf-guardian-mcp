@@ -8,7 +8,7 @@ SLF Guardian gives AI agents evidence-backed pre-action security checks for pack
 Before installing a package, running a shell or SQL command, delivering code, or opening an untrusted link, call SLF Guardian first and follow its verdict (block = do not proceed).
 ```
 
-Paste it into `CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, or `.windsurfrules`.
+Paste it into `CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, or `.windsurfrules`. Ready copy-paste blocks for Claude Code, Cursor, Windsurf, GitHub Copilot and Cline (MCP config + the rule line) are in [docs/agent-rules.md](docs/agent-rules.md).
 
 Claude Code:
 
