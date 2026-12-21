@@ -411,6 +411,10 @@ hosting, abuse-heavy TLDs. The site itself is never contacted.
 destructive commands, hidden base64, hard-coded secrets, install-time hooks,
 `shell=True`, `pickle.loads`, TLS verification turned off.
 
+## Benchmark
+
+Accuracy on a public corpus (our own corpus, not a guarantee for your repo): Package Guard flagged **85.7%** of 307 malicious packages with **0.33%** false positives on 598 benign packages; `check_mcp_server` caught **47/47** malicious manifests with **1.82%** false positives on 110 public MCP servers (1,284 tools). Corpus, harness and every false positive and false negative by name: [slfguardian/package-guard-benchmark](https://github.com/slfguardian/package-guard-benchmark).
+
 ## Reproducible smoke checks
 
 The repository includes a small, versioned smoke corpus across the six API
