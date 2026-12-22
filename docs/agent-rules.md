@@ -3,7 +3,7 @@
 Copy one of these blocks into your agent's rules file. Each block contains the MCP connection (so the agent has the tools) and the one rule line that tells the agent when to call them.
 
 - MCP endpoint: `https://mcp.slfguardian.com/mcp` (Streamable HTTP)
-- Free: 50 keyless calls per IP per day on the hosted MCP endpoint; or a free key with 500 checks per month (`curl -X POST https://slfguardian.com/v1/keys`, no signup)
+- Free: without a key, MCP clients that send `MCP-Protocol-Version` or `MCP-Session-Id` (or `X-SLF-Trial: 1`) get 50 keyless `tools/call` checks per IP per day on the hosted MCP endpoint, inside a shared cap of 400 per day and 40 per minute; other keyless `tools/call` requests, and calls after any limit, get HTTP 402 with the x402 payment terms. Free key (500 checks per month, no signup): `POST https://slfguardian.com/v1/keys`. Or a free key with 500 checks per month (`curl -X POST https://slfguardian.com/v1/keys`, no signup)
 - Docs: https://slfguardian.com/api
 
 ## Step 1 (recommended): enforce it with a hook

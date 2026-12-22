@@ -16,7 +16,7 @@
  *   SLF_DEBUG     optional. Set to 1 to log request/response timing on stderr
  *
  * Without a key the bridge sends mcp-protocol-version so the hosted endpoint grants
- * the free keyless trial (50 calls/IP/day). A free key from
+ * the free keyless trial (50 tools/call checks/IP/day, shared cap 400/day and 40/min). A free key from
  * POST https://slfguardian.com/v1/keys gives a key with 500 free checks per month. Set SLF_X402_AUTO_PAY=true
  * (plus SLF_WALLET_KEY and viem) to let this bridge sign the x402 payment itself;
  * it is off by default and every quote is checked against a fixed policy first.

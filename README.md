@@ -129,7 +129,7 @@ requirements.
 
 - Endpoint: `https://mcp.slfguardian.com/mcp`
 - Price: with an API key, each key includes 500 free checks per month; card plans via Polar are Starter ($9/month, 2,000 checks) and Team ($19/month, 10,000 checks), or prepaid top-ups at 0.01 USD per check (1 credit per check). One API key can be used with both the Security API / MCP server and [Package Guard](https://slfguardian.com/package-guard). Each product has its own monthly quota of checks. Without a key, x402 calls on the `/v1/*` endpoints and hosted MCP tools are tiered 0.005–0.05 USDC per successful call (check_package 0.005; check_prompt, check_command and check_domain 0.01; scan_site 0.02; audit_code 0.05). Network `eip155:8453`, payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`
-- Free: `POST /v1/keys` with an empty body issues a free key with 500 checks per month. Real MCP clients (with `MCP-Protocol-Version` or `MCP-Session-Id`) get 50 keyless calls per IP per day on the hosted MCP endpoint; bare HTTP POSTs get 402 with the x402 payment terms. The stdio server asks for a free key automatically when `SLF_API_KEY` is not set.
+- Free: `POST /v1/keys` with an empty body issues a free key with 500 checks per month. Without a key, MCP clients that send `MCP-Protocol-Version` or `MCP-Session-Id` (or `X-SLF-Trial: 1`) get 50 keyless `tools/call` checks per IP per day on the hosted MCP endpoint, inside a shared cap of 400 per day and 40 per minute; other keyless `tools/call` requests, and calls after any limit, get HTTP 402 with the x402 payment terms. Free key (500 checks per month, no signup): `POST https://slfguardian.com/v1/keys`. The stdio server asks for a free key automatically when `SLF_API_KEY` is not set.
 - Discovery: `/.well-known/x402`, `/skill.md`, `/openapi.json`, `/llms.txt`
 - Registry: `com.slfguardian/slf-guardian-x402`
 
@@ -392,7 +392,7 @@ that supports remote servers needs no Python, no `uvx` and no API key:
   (`eip155:8453`, amounts in atomic units of the canonical USDC, e.g. 5,000 = 0.005 USDC,
   `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), settled through the CDP
   facilitator (`https://api.cdp.coinbase.com/platform/v2/x402`).
-- Real MCP clients (with `MCP-Protocol-Version` or `MCP-Session-Id`) get 50 keyless calls per IP per day. Without payment, any other keyless `tools/call` returns `402` with the x402 payment terms. A free API key (500 checks per month, `POST https://slfguardian.com/v1/keys`) can be sent as `Authorization: Bearer`.
+- Without a key, MCP clients that send `MCP-Protocol-Version` or `MCP-Session-Id` (or `X-SLF-Trial: 1`) get 50 keyless `tools/call` checks per IP per day on the hosted MCP endpoint, inside a shared cap of 400 per day and 40 per minute; other keyless `tools/call` requests, and calls after any limit, get HTTP 402 with the x402 payment terms. Free key (500 checks per month, no signup): `POST https://slfguardian.com/v1/keys`. A free API key (500 checks per month, `POST https://slfguardian.com/v1/keys`) can be sent as `Authorization: Bearer`.
 - Discovery: `https://mcp.slfguardian.com/.well-known/mcp/server-card.json`,
   `/.well-known/x402` and `https://slfguardian.com/api`.
 

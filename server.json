@@ -20,7 +20,7 @@
       },
       "environmentVariables": [
         {
-          "description": "Optional SLF Guardian API key (slf_live_...). Create a free key with an empty POST to https://slfguardian.com/v1/keys to get 500 checks per month, then 0.01 USD per call, or pay per call with x402 (0.005 to 0.05 USDC depending on the tool). Without a key, MCP clients get 50 keyless calls per IP per day; bare HTTP POSTs get 402.",
+          "description": "Optional SLF Guardian API key (slf_live_...). Create a free key with an empty POST to https://slfguardian.com/v1/keys to get 500 checks per month, then 0.01 USD per call, or pay per call with x402 (0.005 to 0.05 USDC depending on the tool). Without a key, MCP clients that send MCP-Protocol-Version or MCP-Session-Id (or X-SLF-Trial: 1) get 50 keyless tools/call checks per IP per day on the hosted MCP endpoint, inside a shared cap of 400 per day and 40 per minute; other keyless tools/call requests, and calls after any limit, get HTTP 402 with x402 payment terms. Free key (500 checks per month, no signup): POST https://slfguardian.com/v1/keys.",
           "format": "string",
           "isSecret": true,
           "name": "SLF_API_KEY"
