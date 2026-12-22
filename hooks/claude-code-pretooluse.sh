@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# LEGACY, use `npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude` instead.
+# This Bash-only script calls check_command and never denies. The Node hook checks packages
+# with check_package, denies on block, asks on review and irreversible commands, and supports
+# Claude Code, Cursor and Windsurf/Devin. Kept for existing installs.
 # SLF Guardian — Claude Code PreToolUse hook (Bash).
 #
 # Install: copy this file to ~/.claude/hooks/slf-guardian-pretooluse.sh, chmod +x,

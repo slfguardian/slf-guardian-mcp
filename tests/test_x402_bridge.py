@@ -320,7 +320,7 @@ def test_server_auto_pay_route_requires_missing_key_and_explicit_flag(monkeypatc
     monkeypatch.setattr(server, "API_BASE", "https://slfguardian.com")
     monkeypatch.setattr(server, "TIMEOUT", "2")
     monkeypatch.delenv("SLF_X402_AUTO_PAY", raising=False)
-    # 2.2.6: with no key the server asks the API for a free key; when that fails it reports missing_key.
+    # 2.2.7: with no key the server asks the API for a free key; when that fails it reports missing_key.
     monkeypatch.setattr(server, "_request_free_key", lambda timeout: ("", None))
     assert server.call_api("/v1/audit", {"code": "x"})["error"] == "missing_key"
 

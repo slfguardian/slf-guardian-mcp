@@ -6,6 +6,71 @@ Copy one of these blocks into your agent's rules file. Each block contains the M
 - Free: 50 keyless calls per IP per day on the hosted MCP endpoint; or a free key with 500 checks per month (`curl -X POST https://slfguardian.com/v1/keys`, no signup)
 - Docs: https://slfguardian.com/api
 
+## Step 1 (recommended): enforce it with a hook
+
+The rule line below depends on the agent. A hook runs the check before the command executes: `block` denies the call and `review` or an irreversible command asks the user first. One dependency-free Node (>= 18) program handles Claude Code, Cursor and Windsurf/Devin:
+
+```sh
+npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude    # Claude Code
+npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook cursor    # Cursor
+npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook windsurf  # Windsurf / Devin Desktop
+```
+
+What it checks: package install commands (`npm|pnpm|yarn|bun add/install`, `pip|pip3|uv pip|poetry add|pipx install`) call `check_package` for every named package; other shell commands call `check_command`; Write/Edit content calls `audit_code` only when `SLF_HOOK_CODE=1`. Verdict mapping: `check_package` block = deny, review = ask, warn/pass = allow; `check_command` block = deny, and review, an irreversible command, a high/critical finding or `needs_human_approval` = ask; `audit_code` block = ask. The hook never decides a verdict itself. Network error, timeout (8 s), 402, 429 or no verdict = allow plus one warning on stderr. `SLF_HOOK_DISABLE=1` bypasses it. It uses `SLF_API_KEY` if set; without a key it creates one free no-signup key on first use (500 checks/month) and stores it in `~/.slf-guardian/hook-key.json` (0600). `go get`, `cargo add` and `gem install` are checked with `check_command`, because `check_package` covers npm and PyPI only. The hook ships in `slf-guardian-mcp` 2.2.7 and later; the pinned `@2.2.7` makes an older npm version fail open instead of starting the stdio bridge. Cursor has no ask for some events: where the client has no ask, ask is shown as a block with "needs your confirmation"; Windsurf/Devin has no ask, so ask is a block with that text.
+
+Claude Code (`~/.claude/settings.json` or `.claude/settings.json`):
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude", "timeout": 15 }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          { "type": "command", "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude", "timeout": 15 }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Cursor (`.cursor/hooks.json` or `~/.cursor/hooks.json`):
+
+```json
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      { "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook cursor", "timeout": 15 }
+    ]
+  }
+}
+```
+
+Windsurf / Devin Desktop (`.devin/hooks.v1.json`; user level: the `"hooks"` key in `~/.config/devin/config.json`):
+
+```json
+{
+  "PreToolUse": [
+    {
+      "matcher": "exec",
+      "hooks": [
+        { "type": "command", "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook windsurf", "timeout": 15 }
+      ]
+    }
+  ]
+}
+```
+
+## Step 2: add the rule to your agent
+
 ## Any agent: `AGENTS.md`
 
 ```markdown

@@ -26,7 +26,14 @@ import process from "node:process";
 import readline from "node:readline";
 import { autoPayEnabled, buildPayment } from "./x402-pay.js";
 
-const VERSION = "2.2.6";
+// `slf-guardian-mcp hook claude|cursor|windsurf` runs the pre-action hook instead of the stdio bridge.
+if (process.argv[2] === "hook") {
+  const { runHookCli } = await import("./slf-hook.js");
+  const code = await runHookCli(process.argv.slice(3));
+  process.exit(code || 0);
+}
+
+const VERSION = "2.2.7";
 const ENDPOINT = (process.env.SLF_ENDPOINT || "https://mcp.slfguardian.com/mcp").trim();
 const API_KEY = (process.env.SLF_API_KEY || "").trim();
 const TIMEOUT = Number(process.env.SLF_TIMEOUT || 120000);

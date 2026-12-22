@@ -1,3 +1,9 @@
+## 2.2.7 — 2026-12-22
+
+- Pre-action hook for coding agents: `slf-guardian-mcp hook claude|cursor|windsurf` (also the `slf-guardian-hook` bin). One dependency-free Node (>= 18) program checks package install commands with `check_package`, other shell commands with `check_command` and Write/Edit content with `audit_code` only when `SLF_HOOK_CODE=1`. `block` -> deny, `review` or an irreversible / high / critical command -> ask; network error, timeout (8 s), 402, 429 or no verdict -> allow plus one warning. The hook never decides a verdict itself.
+- Claude Code and Cursor plugin bundles ship `hooks/hooks.json`; the Claude Code plugin turns the hook on at install. The old `hooks/claude-code-pretooluse.sh` is marked legacy.
+- README, `docs/agent-rules.md` and the Package Guard README document the Claude Code, Cursor and Windsurf/Devin hook configs.
+
 ## 2.2.6 — 2026-12-21
 
 - Release built and signed by GitHub Actions (npm provenance, PyPI attestations). No functional change.

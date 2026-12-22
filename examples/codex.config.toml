@@ -1,4 +1,4 @@
 [mcp_servers.slf-guardian]
 command = "uvx"
-args = ["--from", "slf-guardian-mcp==2.2.6", "slf-guardian-mcp"]
+args = ["--from", "slf-guardian-mcp==2.2.7", "slf-guardian-mcp"]
 env_vars = ["SLF_API_KEY"]

@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = ROOT / "distribution" / "plugins"
-PUBLISHED_VERSION = "2.2.6"
+PUBLISHED_VERSION = "2.2.7"
 
 
 def test_claude_plugin_uses_sensitive_user_config_and_released_mcp():
@@ -56,3 +56,33 @@ def test_agent_plugin_skill_copies_match_the_validated_agensi_source():
             PLUGIN_ROOT / client / "skills/slf-guardian-pre-action/SKILL.md"
         ).read_bytes()
         assert bundled == source
+
+
+def test_claude_plugin_ships_pre_action_hook():
+    plugin_dir = PLUGIN_ROOT / "claude-code"
+    manifest = json.loads((plugin_dir / ".claude-plugin/plugin.json").read_text())
+    assert manifest["hooks"] == "./hooks/hooks.json"
+    hooks = json.loads((plugin_dir / "hooks/hooks.json").read_text())["hooks"]
+    entries = hooks["PreToolUse"]
+    by_matcher = {entry["matcher"]: entry for entry in entries}
+    assert set(by_matcher) == {"Bash", "Write|Edit"}
+    for matcher, entry in by_matcher.items():
+        assert len(entry["hooks"]) == 1
+        handler = entry["hooks"][0]
+        assert handler["type"] == "command"
+        assert handler["command"] == "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude"
+
+
+def test_cursor_plugin_and_example_ship_the_hook():
+    plugin_dir = PLUGIN_ROOT / "cursor"
+    hooks = json.loads((plugin_dir / "hooks/hooks.json").read_text())["hooks"]
+    assert hooks["beforeShellExecution"][0]["command"] == "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook cursor"
+    example = json.loads((plugin_dir / "examples/hooks.json").read_text())
+    assert example["version"] == 1
+    assert example["hooks"]["beforeShellExecution"][0]["command"] == "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook cursor"
+
+
+def test_old_shell_hook_is_marked_legacy():
+    text = (ROOT / "hooks/claude-code-pretooluse.sh").read_text()
+    assert "LEGACY" in text
+    assert "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude" in text

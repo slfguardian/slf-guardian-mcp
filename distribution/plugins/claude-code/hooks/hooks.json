@@ -1,0 +1,27 @@
+{
+  "description": "SLF Guardian pre-action hook: checks package installs and shell commands before Claude runs them (and Write/Edit content when SLF_HOOK_CODE=1).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

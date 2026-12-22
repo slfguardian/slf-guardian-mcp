@@ -47,6 +47,8 @@ def test_claude_plugin_archive_contains_manifest_server_and_skill():
     assert ".claude-plugin/icon.png" in names
     assert ".mcp.json" in names
     assert "skills/slf-guardian-pre-action/SKILL.md" in names
+    assert "hooks/hooks.json" in names
+    assert "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude" in members["hooks/hooks.json"].decode()
     _assert_icon(members[".claude-plugin/icon.png"])
     manifest = json.loads(members[".claude-plugin/plugin.json"])
     assert manifest["userConfig"]["api_key"]["sensitive"] is True
@@ -61,6 +63,9 @@ def test_cursor_plugin_archive_contains_manifest_server_and_skill():
     assert "assets/icon.png" in names
     assert "mcp.json" in names
     assert "skills/slf-guardian-pre-action/SKILL.md" in names
+    assert "hooks/hooks.json" in names
+    assert "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook cursor" in members["hooks/hooks.json"].decode()
+    assert "examples/hooks.json" in names
     _assert_icon(members["assets/icon.png"])
     manifest = json.loads(members[".cursor-plugin/plugin.json"])
     assert manifest["logo"] == "assets/icon.png"
