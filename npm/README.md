@@ -51,7 +51,7 @@ Cursor, Windsurf, Zed, Continue: use the same `command` / `args` pair in
 }
 ```
 
-## Free API key, then pay per call
+## Free API key and plans
 
 - Without `SLF_API_KEY`, the bridge sends the `mcp-protocol-version` header and the hosted endpoint grants the free keyless trial: 50 `tools/call` checks per IP per day, inside a shared cap of 400 per day and 40 per minute; after any limit the endpoint answers 402 with the x402 payment terms. Free key (500 checks per month, no signup): `POST https://slfguardian.com/v1/keys`.
 - Without a key the hosted endpoint answers `402` with x402 payment terms: **0.005 to 0.05 USDC per tool call depending on the tool** (check_package 0.005; check_prompt, check_command and check_domain 0.01; scan_site 0.02; audit_code 0.05) on Base (`eip155:8453`). This package surfaces those terms as a
@@ -63,28 +63,6 @@ Cursor, Windsurf, Zed, Continue: use the same `command` / `args` pair in
   - **Team:** $19 / month — 10,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_nvGicOsZUjkHvuWJ5ZRe5IHUa8XXsosIMmpL713ZAEc))
   - **Extra checks:** $0.01 per check, prepaid via <team@slfguardian.com>
   One API key can be used with both the Security API / MCP server and [Package Guard](https://slfguardian.com/package-guard). Each product has its own monthly quota of checks.
-
-### Let the bridge pay by itself (opt-in, off by default)
-
-Set `SLF_X402_AUTO_PAY=true` and the bridge signs the 402 itself instead of asking
-the agent: one EIP-3009 authorization per call, then one retry with the
-`payment-signature` header. Every quote is checked first, so a surprising response
-cannot move money elsewhere: only `mcp.slfguardian.com`, only Base USDC
-(`eip155:8453`), only payTo `0x10aCe92514ca10242a5738C3B108f3195eF50974`, only at or
-below your per-call cap, and only inside a daily budget kept in local state.
-
-```bash
-export SLF_X402_AUTO_PAY=true
-export SLF_WALLET_KEY=0x...            # small hot wallet, never the main one
-export SLF_X402_MAX_PRICE_USDC=0.01    # per call; covers check_package, check_prompt, check_command, check_domain
-                                       # (raise to 0.05 to also allow scan_site 0.02 and audit_code 0.05)
-export SLF_X402_MAX_DAILY_USDC=0.10    # per UTC day
-```
-
-Requirements: Node 18+, the `viem` dependency this package installs, and USDC on
-Base in that wallet. Without the variable the bridge never signs and only reports
-the terms, exactly as before. Failed calls are not billed; a successful one comes
-back with `paid_usd` and the settlement transaction in the result.
 
 ## Configuration
 
@@ -118,7 +96,7 @@ release. Notifications are forwarded without a reply.
 ## Links
 
 - Pricing and guarantees: <https://slfguardian.com/api>
-- Discovery document: <https://mcp.slfguardian.com/.well-known/x402>
+- Server card: <https://mcp.slfguardian.com/.well-known/mcp/server-card.json>
 - OpenAPI 3.1: <https://mcp.slfguardian.com/openapi.json>
 - Status: <https://mcp.slfguardian.com/status>
 - Source: <https://github.com/slfguardian/slf-guardian-mcp>
