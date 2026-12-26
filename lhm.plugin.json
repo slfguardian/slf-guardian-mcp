@@ -281,7 +281,6 @@
   ],
   "tags": [
     "security",
-    "x402",
     "code-audit",
     "package-security",
     "prompt-injection",
