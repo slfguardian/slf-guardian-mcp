@@ -16,7 +16,7 @@ Minimize collection, define retention/deletion, restrict access, document in the
 ## Integration gates
 
 1. Obtain the API backend repository and deployment/test environment from the owner.
-2. Trace API key creation, request accounting, free-credit decrement, x402 facilitator callback and payout reconciliation.
+2. Trace API key creation, request accounting, free-credit decrement, paid plan entitlements and invoice reconciliation.
 3. Write tests against synthetic requests and a fake settlement provider; tests must make no real payment.
 4. Review data minimization, privacy notice, retention and access controls before deployment.
 5. Deploy via the service owner’s approved CI; verify aggregate counters against existing billing records before claiming metrics.
