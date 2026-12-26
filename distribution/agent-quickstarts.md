@@ -1,6 +1,6 @@
 # Agent install quickstarts
 
-These examples intentionally pin the **currently published PyPI version 2.2.7**. They use `SLF_API_KEY` from the local environment or the client’s secret store; do not put a real key in a checked-in file or shell history. Obtain a key from the [SLF Guardian API](https://slfguardian.com/api). Each key includes 500 free checks per month; the API lists $0.01/call after those and a 20-call/minute limit. Paid API credits currently require a prepaid top-up arranged with `team@slfguardian.com`; this setup does not enable automatic card billing. The API also supports direct HTTP x402 payment, but the published 2.2.7 stdio MCP package does not sign payments.
+These examples intentionally pin the **currently published PyPI version 2.2.7**. They use `SLF_API_KEY` from the local environment or the client’s secret store; do not put a real key in a checked-in file or shell history. Obtain a key from the [SLF Guardian API](https://slfguardian.com/api). Each key includes 500 free checks per month; the API lists $0.01/call after those and a 20-call/minute limit. Paid API credits currently require a prepaid top-up arranged with `team@slfguardian.com`; this setup does not enable automatic card billing. The published 2.2.7 stdio MCP package does not handle payments.
 
 If `uvx` is unavailable, install `uv` from its [official guide](https://docs.astral.sh/uv/getting-started/installation/). These are the local stdio MCP setup instructions, not a hosted remote service.
 
