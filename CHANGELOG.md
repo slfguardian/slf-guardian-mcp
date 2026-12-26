@@ -1,3 +1,5 @@
+> Note: The x402/stablecoin payment endpoints were retired in December 2026. Older entries below are kept for history only; current plans use free API keys and Polar card plans.
+
 ## 2.2.7 — 2026-12-22
 
 - Pre-action hook for coding agents: `slf-guardian-mcp hook claude|cursor|windsurf` (also the `slf-guardian-hook` bin). One dependency-free Node (>= 18) program checks package install commands with `check_package`, other shell commands with `check_command` and Write/Edit content with `audit_code` only when `SLF_HOOK_CODE=1`. `block` -> deny, `review` or an irreversible / high / critical command -> ask; network error, timeout (8 s), 402, 429 or no verdict -> allow plus one warning. The hook never decides a verdict itself.
