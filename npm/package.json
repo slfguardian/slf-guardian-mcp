@@ -15,8 +15,7 @@
     "code-audit",
     "claude-code",
     "cursor",
-    "codex",
-    "x402"
+    "codex"
   ],
   "homepage": "https://slfguardian.com/api",
   "repository": {
