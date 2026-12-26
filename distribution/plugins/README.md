@@ -20,4 +20,4 @@ The plugin ships `hooks/hooks.json` (`beforeShellExecution`, command `npx -y @sl
 
 ## Scope and caveats
 
-Both plugins bundle the same pre-action skill and local stdio MCP setup. They still require the customer to obtain an SLF API key. Each valid call consumes one credit; no API key is included. The published 2.2.7 package includes an optional x402 buyer bridge, but these bundles deliberately use API-key mode and do not enable auto-payment. No login, live API call, credit spend, marketplace submission or payment was performed by these tests.
+Both plugins bundle the same pre-action skill and local stdio MCP setup. They still require the customer to obtain an SLF API key. Each valid call consumes one credit; no API key is included. These bundles deliberately use API-key mode. No login, live API call, credit spend, marketplace submission or payment was performed by these tests.
