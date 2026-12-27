@@ -53,7 +53,7 @@ Cursor, Windsurf, Zed, Continue: use the same `command` / `args` pair in
 
 ## Free API key and plans
 
-- Without `SLF_API_KEY`, the bridge sends the `mcp-protocol-version` header and the hosted endpoint grants the free keyless trial: 50 `tools/call` checks per IP per day, inside a shared cap of 400 per day and 40 per minute; after any limit the endpoint answers 402 with the x402 payment terms. Free key (500 checks per month, no signup): `POST https://slfguardian.com/v1/keys`.
+- Without `SLF_API_KEY`, the bridge sends the `mcp-protocol-version` header and the hosted endpoint grants the free keyless trial: 50 `tools/call` checks per IP per day, inside a shared cap of 400 per day and 40 per minute; after any limit the endpoint answers 402 and asks for a free API key or a paid plan. Free key (500 checks per month, no signup): `POST https://slfguardian.com/v1/keys`.
 - Without a key, after the trial limit the bridge turns HTTP 402 into a JSON-RPC error (`-32002 payment_required`) with instructions to get a free API key.
 - Free tier, no signup and no email: `POST https://slfguardian.com/v1/keys` with an empty body returns a
   `slf_live_...` key bound to your IP address. The key includes **500 free checks per month**; send it as
@@ -97,7 +97,7 @@ release. Notifications are forwarded without a reply.
 - Pricing and guarantees: <https://slfguardian.com/api>
 - Server card: <https://mcp.slfguardian.com/.well-known/mcp/server-card.json>
 - OpenAPI 3.1: <https://mcp.slfguardian.com/openapi.json>
-- Status: <https://mcp.slfguardian.com/status>
+- Status: <https://mcp.slfguardian.com/healthz>
 - Source: <https://github.com/slfguardian/slf-guardian-mcp>
 
 A failed check, a timeout, or an authentication error is **not** a pass. The
