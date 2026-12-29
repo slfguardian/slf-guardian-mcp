@@ -389,3 +389,36 @@ This dry run makes no requests and uses no credits. Live API cases require both
 each valid request may consume a free credit or incur the documented fee after
 free credits. The passive `slfguardian.com` scan is excluded unless
 `--include-authorized-site-scan` is explicitly supplied by an authorized
+operator. See [benchmark and activation measurement](docs/benchmark-and-activation.md)
+for the corpus limits and requirements for publishing accuracy or usage claims.
+
+## Honest limits
+
+These are detectors, not proofs. A `pass` means no known pattern matched, not
+that the input is safe; a finding is evidence to look at, not a conviction.
+Nothing submitted is executed, and the analysis is static.
+
+The MCP server is a policy signal and API client; it does not enforce the decision
+against another agent or operating-system process. Integrators that need hard
+enforcement must place their own approval/policy gateway between the agent and
+the shell, browser, package manager, or deployment tool. Code is audited in
+memory and is not retained by the API; billing and operational logs contain only
+metadata and aggregate result counts.
+
+## Environment
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `SLF_API_KEY` | — | Optional for the free trial. Your key; if unset, the server requests a free key on the first call. |
+| `SLF_API_BASE` | `https://slfguardian.com` | Trusted HTTPS endpoint. Redirects are refused to prevent forwarding your bearer key. Plain HTTP is accepted only for local loopback testing. |
+| `SLF_TIMEOUT` | `120` | Positive finite connection/read timeout in seconds, maximum 600. Response-body reads also use a request-start deadline and are capped at 2 MiB. |
+
+The client validates arguments again at runtime even if an MCP host does not
+enforce the advertised JSON Schema. Invalid inputs do not make an API request.
+Non-2xx HTTP responses are always errors; a response body cannot turn one into
+a `pass`. Successful responses must contain the endpoint's required verdict or
+scan fields, otherwise the MCP tool returns an error instead of a safety result.
+
+HTTP API and OpenAPI description: <https://slfguardian.com/api>
+
+MIT licensed.
