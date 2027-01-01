@@ -209,8 +209,8 @@ curl -fsS -X POST https://slfguardian.com/v1/keys \
 Each key includes 500 free checks per month. Each valid tool call uses one credit;
 the limit is 20 calls per minute. Paid monthly plans are billed by card via [Polar](https://polar.sh):
 
-- **Starter:** $9 / month — 2,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_HrAM4nYxKI1GIO4cCxioS6yPQVaPfHAQ2UNGB4P5xaC))
-- **Team:** $19 / month — 10,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_nvGicOsZUjkHvuWJ5ZRe5IHUa8XXsosIMmpL713ZAEc))
+- **Starter:** $9 / month — 2,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_ebeojkhDpqjxXZOnF7uNKwlxKSQQcgJUONiQ848HWNt))
+- **Team:** $19 / month — 10,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_H8KA293QZ5wlX51nyX4T6R9oLtWv5b1W7jsj00MHm0x))
 - **Extra checks:** $0.01 per check, prepaid — write to `team@slfguardian.com` for a top-up
 
 One API key can be used with both the Security API / MCP server and [Package Guard](https://slfguardian.com/package-guard). Each product has its own monthly quota of checks. Full plans and limits are at [slfguardian.com/api](https://slfguardian.com/api). The published package itself is a local stdio client, not the seller-side remote
