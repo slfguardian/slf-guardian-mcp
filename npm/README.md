@@ -58,8 +58,8 @@ Cursor, Windsurf, Zed, Continue: use the same `command` / `args` pair in
 - Free tier, no signup and no email: `POST https://slfguardian.com/v1/keys` with an empty body returns a
   `slf_live_...` key bound to your IP address. The key includes **500 free checks per month**; send it as
   `Authorization: Bearer` (the `SLF_API_KEY` variable below) and those calls cost nothing. For higher monthly volume with an API key, card plans are billed via [Polar](https://polar.sh):
-  - **Starter:** $9 / month — 2,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_ebeojkhDpqjxXZOnF7uNKwlxKSQQcgJUONiQ848HWNt))
-  - **Team:** $19 / month — 10,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_H8KA293QZ5wlX51nyX4T6R9oLtWv5b1W7jsj00MHm0x))
+  - **Starter:** $9 / month — 2,000 checks per month ([subscribe via Polar](https://slfguardian.com/package-guard/checkout/starter))
+  - **Team:** $19 / month — 10,000 checks per month ([subscribe via Polar](https://slfguardian.com/package-guard/checkout/team))
   - **Extra checks:** $0.01 per check, prepaid via <team@slfguardian.com>
   One API key can be used with both the Security API / MCP server and [Package Guard](https://slfguardian.com/package-guard). Each product has its own monthly quota of checks.
 

@@ -1,7 +1,7 @@
 {
   "identifier": "slf-guardian-mcp",
   "name": "SLF Guardian MCP",
-  "version": "2.2.7",
+  "version": "2.2.8",
   "description": "Pre-action security checks an agent calls before it installs a package, runs a command, delivers code or trusts a page. Six tools return pass/warn/review/block with findings. Hosted endpoint with a free API key (500 checks per month) or paid plans via Polar.",
   "tools": [
     {

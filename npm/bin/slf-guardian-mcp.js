@@ -33,7 +33,7 @@ if (process.argv[2] === "hook") {
   process.exit(code || 0);
 }
 
-const VERSION = "2.2.7";
+const VERSION = "2.2.8";
 const ENDPOINT = (process.env.SLF_ENDPOINT || "https://mcp.slfguardian.com/mcp").trim();
 const API_KEY = (process.env.SLF_API_KEY || "").trim();
 const TIMEOUT = Number(process.env.SLF_TIMEOUT || 120000);

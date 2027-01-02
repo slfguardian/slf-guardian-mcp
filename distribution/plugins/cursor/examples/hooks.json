@@ -3,7 +3,7 @@
   "hooks": {
     "beforeShellExecution": [
       {
-        "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook cursor",
+        "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.8 hook cursor",
         "timeout": 15
       }
     ]

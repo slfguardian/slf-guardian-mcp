@@ -15,12 +15,12 @@ Paste it into `CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, or `.windsurfrules`. Re
 A rule line asks the agent to call SLF Guardian. A hook makes the check run before the command executes, so the agent cannot skip it: `block` denies the call; `review` or an irreversible command asks you first. One dependency-free Node (>= 18) program handles Claude Code, Cursor and Windsurf/Devin:
 
 ```sh
-npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude    # Claude Code
-npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook cursor    # Cursor
-npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook windsurf  # Windsurf / Devin Desktop
+npx -y @slfguardian/slf-guardian-mcp@2.2.8 hook claude    # Claude Code
+npx -y @slfguardian/slf-guardian-mcp@2.2.8 hook cursor    # Cursor
+npx -y @slfguardian/slf-guardian-mcp@2.2.8 hook windsurf  # Windsurf / Devin Desktop
 ```
 
-What it checks: package install commands (`npm|pnpm|yarn|bun add/install`, `pip|pip3|uv pip|poetry add|pipx install`) call `check_package` for every named package; other shell commands call `check_command`; Write/Edit content calls `audit_code` only when `SLF_HOOK_CODE=1`. Verdict mapping: `check_package` block = deny, review = ask, warn/pass = allow; `check_command` block = deny, and review, an irreversible command, a high/critical finding or `needs_human_approval` = ask; `audit_code` block = ask. The hook never decides a verdict itself. Network error, timeout (8 s), 402, 429 or no verdict = allow plus one warning on stderr. `SLF_HOOK_DISABLE=1` bypasses it. It uses `SLF_API_KEY` if set; without a key it creates one free no-signup key on first use (500 checks/month) and stores it in `~/.slf-guardian/hook-key.json` (0600). `go get`, `cargo add` and `gem install` are checked with `check_command`, because `check_package` covers npm and PyPI only. The hook ships in `slf-guardian-mcp` 2.2.7 and later; the pinned `@2.2.7` makes an older npm version fail open instead of starting the stdio bridge. Cursor has no ask for some events: where the client has no ask, ask is shown as a block with "needs your confirmation"; Windsurf/Devin has no ask, so ask is a block with that text.
+What it checks: package install commands (`npm|pnpm|yarn|bun add/install`, `pip|pip3|uv pip|poetry add|pipx install`) call `check_package` for every named package; other shell commands call `check_command`; Write/Edit content calls `audit_code` only when `SLF_HOOK_CODE=1`. Verdict mapping: `check_package` block = deny, review = ask, warn/pass = allow; `check_command` block = deny, and review, an irreversible command, a high/critical finding or `needs_human_approval` = ask; `audit_code` block = ask. The hook never decides a verdict itself. Network error, timeout (8 s), 402, 429 or no verdict = allow plus one warning on stderr. `SLF_HOOK_DISABLE=1` bypasses it. It uses `SLF_API_KEY` if set; without a key it creates one free no-signup key on first use (500 checks/month) and stores it in `~/.slf-guardian/hook-key.json` (0600). `go get`, `cargo add` and `gem install` are checked with `check_command`, because `check_package` covers npm and PyPI only. The hook ships in `slf-guardian-mcp` 2.2.8 and later; the pinned `@2.2.8` makes an older npm version fail open instead of starting the stdio bridge. Cursor has no ask for some events: where the client has no ask, ask is shown as a block with "needs your confirmation"; Windsurf/Devin has no ask, so ask is a block with that text.
 
 Claude Code (`~/.claude/settings.json` or project `.claude/settings.json`):
 
@@ -31,13 +31,13 @@ Claude Code (`~/.claude/settings.json` or project `.claude/settings.json`):
       {
         "matcher": "Bash",
         "hooks": [
-          { "type": "command", "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude", "timeout": 15 }
+          { "type": "command", "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.8 hook claude", "timeout": 15 }
         ]
       },
       {
         "matcher": "Write|Edit",
         "hooks": [
-          { "type": "command", "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude", "timeout": 15 }
+          { "type": "command", "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.8 hook claude", "timeout": 15 }
         ]
       }
     ]
@@ -52,7 +52,7 @@ Cursor (`<project>/.cursor/hooks.json` or `~/.cursor/hooks.json`):
   "version": 1,
   "hooks": {
     "beforeShellExecution": [
-      { "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook cursor", "timeout": 15 }
+      { "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.8 hook cursor", "timeout": 15 }
     ]
   }
 }
@@ -66,7 +66,7 @@ Windsurf / Devin Desktop (`<project>/.devin/hooks.v1.json`; user level: the `"ho
     {
       "matcher": "exec",
       "hooks": [
-        { "type": "command", "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook windsurf", "timeout": 15 }
+        { "type": "command", "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.8 hook windsurf", "timeout": 15 }
       ]
     }
   ]
@@ -209,8 +209,8 @@ curl -fsS -X POST https://slfguardian.com/v1/keys \
 Each key includes 500 free checks per month. Each valid tool call uses one credit;
 the limit is 20 calls per minute. Paid monthly plans are billed by card via [Polar](https://polar.sh):
 
-- **Starter:** $9 / month — 2,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_ebeojkhDpqjxXZOnF7uNKwlxKSQQcgJUONiQ848HWNt))
-- **Team:** $19 / month — 10,000 checks per month ([subscribe via Polar](https://buy.polar.sh/polar_cl_H8KA293QZ5wlX51nyX4T6R9oLtWv5b1W7jsj00MHm0x))
+- **Starter:** $9 / month — 2,000 checks per month ([subscribe via Polar](https://slfguardian.com/package-guard/checkout/starter))
+- **Team:** $19 / month — 10,000 checks per month ([subscribe via Polar](https://slfguardian.com/package-guard/checkout/team))
 - **Extra checks:** $0.01 per check, prepaid — write to `team@slfguardian.com` for a top-up
 
 One API key can be used with both the Security API / MCP server and [Package Guard](https://slfguardian.com/package-guard). Each product has its own monthly quota of checks. Full plans and limits are at [slfguardian.com/api](https://slfguardian.com/api). The published package itself is a local stdio client, not the seller-side remote

@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = ROOT / "distribution" / "plugins"
-PUBLISHED_VERSION = "2.2.7"
+PUBLISHED_VERSION = "2.2.8"
 
 
 def test_claude_plugin_uses_sensitive_user_config_and_released_mcp():
@@ -70,19 +70,19 @@ def test_claude_plugin_ships_pre_action_hook():
         assert len(entry["hooks"]) == 1
         handler = entry["hooks"][0]
         assert handler["type"] == "command"
-        assert handler["command"] == "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude"
+        assert handler["command"] == "npx -y @slfguardian/slf-guardian-mcp@2.2.8 hook claude"
 
 
 def test_cursor_plugin_and_example_ship_the_hook():
     plugin_dir = PLUGIN_ROOT / "cursor"
     hooks = json.loads((plugin_dir / "hooks/hooks.json").read_text())["hooks"]
-    assert hooks["beforeShellExecution"][0]["command"] == "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook cursor"
+    assert hooks["beforeShellExecution"][0]["command"] == "npx -y @slfguardian/slf-guardian-mcp@2.2.8 hook cursor"
     example = json.loads((plugin_dir / "examples/hooks.json").read_text())
     assert example["version"] == 1
-    assert example["hooks"]["beforeShellExecution"][0]["command"] == "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook cursor"
+    assert example["hooks"]["beforeShellExecution"][0]["command"] == "npx -y @slfguardian/slf-guardian-mcp@2.2.8 hook cursor"
 
 
 def test_old_shell_hook_is_marked_legacy():
     text = (ROOT / "hooks/claude-code-pretooluse.sh").read_text()
     assert "LEGACY" in text
-    assert "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude" in text
+    assert "npx -y @slfguardian/slf-guardian-mcp@2.2.8 hook claude" in text

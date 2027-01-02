@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude",
+            "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.8 hook claude",
             "timeout": 15
           }
         ]
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.7 hook claude",
+            "command": "npx -y @slfguardian/slf-guardian-mcp@2.2.8 hook claude",
             "timeout": 15
           }
         ]
